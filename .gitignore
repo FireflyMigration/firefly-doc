@@ -243,3 +243,6 @@ ModelManifest.xml
 .fake/
 /10-Developer-Guide/25-Control-Models
 .claude/settings.local.json
+
+# Build scratch for firefly-migrated-code skill
+_build/
