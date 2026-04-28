@@ -1,0 +1,12 @@
+{
+  "name": "firefly-migrated-code",
+  "displayName": "Firefly Migrated Code",
+  "version": "0.1.0",
+  "description": "Domain knowledge for reading, understanding, and maintaining C# code migrated from Magic uniPaaS by Firefly Migration. Customer-facing skill distilled from Firefly's public training docs.",
+  "author": {
+    "name": "Firefly Migration",
+    "url": "https://www.fireflymigration.com"
+  },
+  "homepage": "https://www.fireflymigration.com",
+  "license": "Proprietary"
+}
