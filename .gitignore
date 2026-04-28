@@ -21,6 +21,7 @@
 bld/
 [Bb]in/
 [Oo]bj/
+tmp
 
 # Visual Studio 2015 cache/options directory
 .vs/
@@ -241,3 +242,4 @@ ModelManifest.xml
 # FAKE - F# Make
 .fake/
 /10-Developer-Guide/25-Control-Models
+.claude/settings.local.json
