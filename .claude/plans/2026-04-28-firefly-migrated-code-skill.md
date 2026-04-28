@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build a portable Claude Code plugin `firefly-migrated-code` that distills the in-scope contents of the firefly-doc repository (markdown + 99 YouTube transcripts) into a self-contained skill with ~22 reference files, so customer developers reading/maintaining migrated Magic-to-C# code get domain-aware AI assistance without needing firefly-doc cloned.
+**Goal:** Build a portable Claude Code plugin `firefly-migrated-code` that distills the in-scope contents of the firefly-doc repository (markdown + 368 YouTube transcripts) into a self-contained skill with ~22 reference files, so customer developers reading/maintaining migrated Magic-to-C# code get domain-aware AI assistance without needing firefly-doc cloned.
 
 **Architecture:** Single skill, rich `references/` pattern. `SKILL.md` is concise (triggers, mental model, navigation). Domain knowledge lives in topic-clustered reference files loaded on-demand. Knowledge sources are distilled — never raw transcripts or wholesale doc copies — and grounded against the Northwind sample at `tmp/Dotnet`.
 
@@ -176,7 +176,9 @@ Sort unique IDs. Write to `_build/video-ids.txt`, one ID per line.
 - [ ] **Step 3: Verify count**
 
 Run: `wc -l _build/video-ids.txt`
-Expected: ~99 lines (was counted as 99 during brainstorming on the same trees). If the count differs by >5, investigate which path-filter produced the discrepancy before proceeding.
+Expected: ~368 lines (counted in the actual build; the spec's earlier "~99" figure was a brainstorming-time miscount caused by `head_limit: 100` truncating the grep). If the count differs by >20, investigate which path-filter produced the discrepancy before proceeding.
+
+Filter out non-video embed artifacts: e.g. `videoseries` (the playlist-landing pseudo-ID — 12 chars) appears in `20-Getting-Familiar-with-Migrated-Code\40-Migrated-DataTypes-Demos\00-index.md` and must be excluded. All retained IDs must match exactly `[A-Za-z0-9_-]{11}`.
 
 ---
 
@@ -243,13 +245,13 @@ Read the `uncategorized_md` array. If it contains more than ~10 files, the clust
 - Populate: `_build/transcripts/<video-id>.txt` (plain text per video)
 - Populate: `_build/transcripts/_failures.txt`
 
-- [ ] **Step 1: Partition the 99 IDs into 5 chunks**
+- [ ] **Step 1: Partition the ~368 IDs into 10 chunks**
 
-Read `_build/video-ids.txt`. Split into 5 roughly-equal chunks (≈20 IDs each).
+Read `_build/video-ids.txt`. Split into 10 roughly-equal chunks (≈37 IDs each). The actual count was 368 unique IDs at extraction time (Task 2); use the real line count from the file rather than this number.
 
-- [ ] **Step 2: Dispatch 5 parallel subagents (general-purpose)**
+- [ ] **Step 2: Dispatch 10 parallel subagents (general-purpose)**
 
-Send a single message with 5 Agent tool calls. Each subagent prompt is the same template, parameterized by the chunk:
+Send a single message with 10 Agent tool calls. Each subagent prompt is the same template, parameterized by the chunk:
 
 ```
 Download YouTube subtitle transcripts for these video IDs and save plain-text versions to _build/transcripts/.
@@ -275,7 +277,7 @@ Constraints:
 
 - [ ] **Step 3: Aggregate results and reconcile**
 
-After all 5 subagents return, run: `ls _build/transcripts/*.txt | wc -l` and compare with 99. Read `_build/transcripts/_failures.txt`. If failures > 10, investigate (rate-limiting? IP block? caption-disabled videos?) and decide whether to retry with a delay or accept the gaps.
+After all 10 subagents return, run: `ls _build/transcripts/*.txt | wc -l` and compare with the line count of `_build/video-ids.txt`. Read `_build/transcripts/_failures.txt`. If failures > 30, investigate (rate-limiting? IP block? caption-disabled videos?) and decide whether to retry with a delay or accept the gaps.
 
 ---
 
