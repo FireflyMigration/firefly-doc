@@ -16,6 +16,21 @@ public ShowOrders()
 }
 ```
 
+### When does the sort of a relation matter?
+
+The sort (and `Reversed`) only matters when the relation can match **more than one** row, because the controller uses only the first matching row, and the sort decides which row that is.
+
+In the example above, many orders point to one shipper (`ShipperID` is the primary key), so each order matches exactly one `Shippers` row. Sorting that relation, or reversing it, changes nothing - the example only demonstrates the syntax.
+
+A case where it does matter is getting a customer's **last order**. In a controller whose main table is `Customers`, one customer matches many orders:
+
+```csdiff
+Relations.Add(Orders, Orders.CustomerID.IsEqualTo(Customers.CustomerID), Orders.SortByCustomerID);
++Relations[Orders].OrderBy.Reversed = true;
+```
+
+`SortByCustomerID` sorts by `CustomerID` and then `OrderDate`, so without `Reversed` the relation returns the customer's **oldest** order; with `Reversed = true` it returns the **latest** one.
+
 ---
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ifSzrZNh4U?list=PL1DEQjXG2xnKwhPzEwuvVkEL7a_D9-pkL" frameborder="0" allowfullscreen></iframe>
 
