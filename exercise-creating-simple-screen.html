@@ -65,18 +65,21 @@
 <li>Define the <strong>Products</strong> table at the beginning of the controller class.(drag and drop it, holding the <strong>Shift</strong> key just before the drop).</li>
 <li>In the <strong>constructor</strong> use the <strong>From</strong> to set the <strong>Products</strong> to be the class main table.</li>
 <li>Build the <strong>Northwind</strong> Project. (in the <strong>Build</strong> pulldown menu, select <strong>Build Northwind</strong>).</li>
-<li>Go to the OnLoad method find the call to the view use the F12 key to navigate to the Form Designer:</li>
-<li>Setup the Toolbox if you did not do that early, by right clicking on the form, select &quot;Setup Toolbox&quot;.</li>
-<li>Add a grid with the following columns:
-<ol>
-<li>ProductID</li>
-<li>ProductName</li>
-<li>CategoryID</li>
-<li>UnitPrice</li>
-<li>UnitsInStock</li>
-<li>UnitsOnOrder</li>
+<li>Go to the OnLoad method find the call to the view use the F12 key to navigate to the view's code (<code>ShowProductsView.cs</code>). F12 opens the code, not the designer. Then open the Form Designer, either:</li>
+<li>Right-click the view file (<code>ShowProductsView.cs</code>) in the Solution Explorer and choose <strong>View Designer</strong>, or</li>
+<li>With the code file open, press <kbd>Shift</kbd> + <kbd>F7</kbd>. This switches between the code and the designer, and <kbd>F7</kbd> switches back.</li>
 </ol>
-</li>
+<pre><code>Then, in the Form Designer:  
+1.  Setup the Toolbox if you did not do that early, by right clicking on the form, select &quot;Setup Toolbox&quot;.  
+1.  Add a grid with the following columns:  
+    1.  ProductID
+    1.  ProductName
+    1.  CategoryID
+    1.  UnitPrice
+    1.  UnitsInStock
+    1.  UnitsOnOrder
+</code></pre>
+<ol>
 <li>Expand the form width to show the entire grid.</li>
 <li>Add a new menu entry to call this screen.</li>
 <li>Save the changes to <strong>Git</strong> by clicking on the pencil icon in the status bar.</li>

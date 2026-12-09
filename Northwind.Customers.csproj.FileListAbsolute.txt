@@ -1,0 +1,7 @@
+d:\northwindTraining\Dotnet\bin\Northwind.Customers.dll
+d:\northwindTraining\Dotnet\bin\Northwind.Customers.pdb
+d:\northwindTraining\Dotnet\Northwind.Customers\obj\Debug\Northwind.Customers.csproj.AssemblyReference.cache
+d:\northwindTraining\Dotnet\Northwind.Customers\obj\Debug\Northwind.Customers.csproj.CoreCompileInputs.cache
+d:\northwindTraining\Dotnet\Northwind.Customers\obj\Debug\Northwin.AD7975F5.Up2Date
+d:\northwindTraining\Dotnet\Northwind.Customers\obj\Debug\Northwind.Customers.dll
+d:\northwindTraining\Dotnet\Northwind.Customers\obj\Debug\Northwind.Customers.pdb

@@ -1,0 +1,10 @@
+d:\northwindTraining\Dotnet\bin\NorthwindBase.xml
+d:\northwindTraining\Dotnet\bin\NorthwindBase.dll
+d:\northwindTraining\Dotnet\bin\NorthwindBase.pdb
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\NorthwindBase.csproj.AssemblyReference.cache
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\Northwind.Properties.Resources.resources
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\NorthwindBase.csproj.GenerateResource.cache
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\NorthwindBase.csproj.CoreCompileInputs.cache
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\Northwin.47E01D2F.Up2Date
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\NorthwindBase.dll
+d:\northwindTraining\Dotnet\NorthwindBase\obj\Debug\NorthwindBase.pdb

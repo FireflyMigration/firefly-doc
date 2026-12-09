@@ -1,0 +1,8 @@
+d:\northwindTraining\Dotnet\bin\NorthwindInterfaces.xml
+d:\northwindTraining\Dotnet\bin\NorthwindInterfaces.dll
+d:\northwindTraining\Dotnet\bin\NorthwindInterfaces.pdb
+d:\northwindTraining\Dotnet\NorthwindInterfaces\obj\Debug\NorthwindInterfaces.csproj.AssemblyReference.cache
+d:\northwindTraining\Dotnet\NorthwindInterfaces\obj\Debug\NorthwindInterfaces.csproj.CoreCompileInputs.cache
+d:\northwindTraining\Dotnet\NorthwindInterfaces\obj\Debug\Northwin.F33894AC.Up2Date
+d:\northwindTraining\Dotnet\NorthwindInterfaces\obj\Debug\NorthwindInterfaces.dll
+d:\northwindTraining\Dotnet\NorthwindInterfaces\obj\Debug\NorthwindInterfaces.pdb

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE dotfuscator SYSTEM "http://www.preemptive.com/dotfuscator/dtd/dotfuscator_v2.3.dtd">
+<dotfuscator version="2.3">
+  <!--This is application generated code. Do not edit manually.-->
+  <propertylist>
+    <property name="prefix" value="Firefly.Box." />
+  </propertylist>
+  <input>
+    <loadpaths />
+    <asmlist>
+      <inputassembly refid="7ee30b74-aea7-4bac-9edb-048302dd540e">
+        <option>honoroas</option>
+        <option>stripoa</option>
+        <option>library</option>
+        <file dir="C:\dotnet2\WizardOfOz\Witch\bin\FireflyRelease" name="Firefly.Box.dll" />
+      </inputassembly>
+    </asmlist>
+  </input>
+  <output>
+    <file dir="C:\temp\fireflyOtfuscated" />
+  </output>
+  <renaming>
+    <option>prefix</option>
+    <option>explicitoverrides</option>
+    <excludelist>
+      <type name="Firefly.Box.Properties.Resources" />
+    </excludelist>
+    <mapping>
+      <mapoutput overwrite="false">
+        <file dir="${configdir}\Dotfuscated" name="Map.xml" />
+      </mapoutput>
+    </mapping>
+    <referencerulelist />
+  </renaming>
+  <controlflow level="high" />
+  <premark>
+    <assemblylist>
+      <assembly>
+        <file dir="C:\dotnet2\WizardOfOz\Witch\bin\FireflyRelease" name="Firefly.Box.dll" />
+      </assembly>
+    </assemblylist>
+    <encoding name="6bit-a" />
+    <watermark>FIREFLY FOR ILAN MASARANO 11/2010</watermark>
+  </premark>
+  <sos mergeruntime="true" />
+  <smartobfuscation>
+    <smartobfuscationreport verbosity="all" overwrite="false" />
+  </smartobfuscation>
+</dotfuscator>

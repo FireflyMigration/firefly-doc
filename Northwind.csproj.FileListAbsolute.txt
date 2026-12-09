@@ -1,0 +1,10 @@
+d:\northwindTraining\Dotnet\bin\Northwind.ini
+d:\northwindTraining\Dotnet\bin\Northwind.exe
+d:\northwindTraining\Dotnet\bin\Northwind.pdb
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.csproj.AssemblyReference.cache
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.Views.ApplicationMdi.resources
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.csproj.GenerateResource.cache
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.csproj.CoreCompileInputs.cache
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.csproj.Up2Date
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.exe
+d:\northwindTraining\Dotnet\Northwind\obj\Debug\Northwind.pdb

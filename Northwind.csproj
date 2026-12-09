@@ -1,0 +1,158 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{BA4ADDCB-2224-492C-8D5E-EB5953C0F150}</ProjectGuid>
+	    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Northwind</RootNamespace>
+    <AssemblyName>Northwind</AssemblyName>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <SubsystemVersion>5.00</SubsystemVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+	        <OutputPath>..\bin\</OutputPath>
+    		    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <NoWarn>1587,1570,1591,1573</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+	        <OutputPath>..\bin\</OutputPath>
+    		    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <NoWarn>1587,1570,1591,1573</NoWarn>
+  </PropertyGroup>
+          <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core">
+          <RequiredTargetFramework>4.7.2</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Drawing.Design" />    
+	
+    <Reference Include="System.Xml" />
+	    <Reference Include="System.Design" />
+    <Reference Include="Firefly.Box">
+          <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\Firefly.Box.dll</HintPath>
+    </Reference>
+        <Reference Include="ENV">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\ENV.dll</HintPath>
+    </Reference>
+    <Reference Include="NorthwindBase">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\NorthwindBase.dll</HintPath>
+    </Reference>
+    <Reference Include="NorthwindInterfaces">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\NorthwindInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Northwind.Customers">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\Northwind.Customers.dll</HintPath>
+    </Reference>
+    <Reference Include="Northwind.Products">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\Northwind.Products.dll</HintPath>
+    </Reference>
+    <Reference Include="Northwind.Orders">
+          <SpecificVersion>False</SpecificVersion>
+          <HintPath>..\bin\Northwind.Orders.dll</HintPath>
+    </Reference>
+      </ItemGroup>
+  <ItemGroup>
+                  <Compile Include="ApplicationCore.cs"/>
+      		            <Compile Include="ApplicationPrograms.cs"/>
+      		            <Compile Include="ApplicationEntities.cs"/>
+      		                  <Compile Include="Views\ApplicationMdi.cs">
+          <SubType>Form</SubType>
+        </Compile>
+        		              <Compile Include="Views\ApplicationMdi.Designer.cs">
+        <DependentUpon>ApplicationMdi.cs</DependentUpon>
+    </Compile>
+      		            <Compile Include="Views\ApplicationMdiMenu.cs"/>
+      		            <Compile Include="Program.cs"/>
+      		            <Compile Include="Properties\AssemblyInfo.cs"/>
+      		        </ItemGroup>
+  
+ <ItemGroup>
+       <EmbeddedResource Include="Views\ApplicationMdi.resx">
+      <DependentUpon>ApplicationMdi.cs</DependentUpon>
+    </EmbeddedResource>
+      </ItemGroup>
+  
+  <ItemGroup>
+    </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+      <ItemGroup>
+    <None Include="Northwind.ini"> 
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <!-- here i am suposed to be-->
+    <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <PropertyGroup>
+    <PostBuildEvent>
+          </PostBuildEvent>
+  </PropertyGroup>
+  </Project>

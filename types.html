@@ -39,70 +39,11 @@
             <div class="container">
 
                 <div class="content"><h1 id="types">Types</h1>
-<ul>
-<li>Types are a way to create a common definition for columns and reuse it in multiple entities/scenarios</li>
-<li>For example the migrated Northwind application has the <code>OrderID</code> type that isused in the <code>Orders</code> class and the <code>OrderDetails</code> class</li>
-<li>Go the the &quot;NorthwindBase&quot; project, to the &quot;Types&quot; namespace (Folder)</li>
-<li>Add a new type called &quot;StudentId&quot; using the &quot;Type&quot; template</li>
-<li>Make sure that the base class represents the column type you want (NumberColumn in this case)</li>
-<li>Note that you can create a type based on a type</li>
-<li>Send the Base constructor the <code>Name</code> and the <code>Format</code> you want for the type.</li>
-<li>Set all the properties in the constructor</li>
-</ul>
-<pre data-line="11,13" class="language-csdiff line-numbers"><code>using System;
-using System.Collections.Generic;
-using System.Text;
-using Firefly.Box;
-using ENV.Data;
-
-namespace Northwind.Types
-{
-    public class StudentId : NumberColumn
-    {
-        public StudentId() : base("Id", "5")
-        {
-            AllowNull = false;
-        }
-    }
-} </code></pre>
-<p>Use the type in the &quot;Students&quot; entity</p>
-<pre data-line="13" class="language-csdiff line-numbers"><code>using System;
-using System.Collections.Generic;
-using System.Text;
-using Firefly.Box;
-using ENV.Data;
-
-namespace Northwind.Models
-{
-    public class Students : Entity
-    {
-        [PrimaryKey]
--       public readonly NumberColumn Id = new NumberColumn("Id", "5"){ AllowNull = false };
-        public readonly Types.StudentId Id = new Types.StudentId();
-        public readonly TextColumn LastName = new TextColumn("LastName", "30");
-        public readonly TextColumn FirstName = new TextColumn("FirstName","30");
-        public readonly Index SortById = new Index() { Unique = true };
-        public readonly Index SortByName = new Index() { Unique = true };
-
-        public Students()
-            : base("Students", Northwind.Shared.DataSources.Northwind1)
-        {
-            SortById.Add(Id);
-
-            SortByName.Add(LastName, FirstName, Id);
-        }
-
-    }
-} </code></pre>
-<iframe width="560" height="315" src="https://www.youtube.com/embed/_SU2P6Yaj-I?list=PL1DEQjXG2xnItyh3tX-1kfE3K50w48PNA" frameborder="0" allowfullscreen></iframe>
-<ul>
-<li><a href="exercise-types.html">Exercise Types</a></li>
-</ul>
 
 
 
                     <hr />Help us improve,
-                    <a href="https://github.com/FireflyMigration/firefly-doc/blob/master//10-Developer-Guide/35-Tables-and-Entities/95_Types/index.md" target="_blank">Edit this page on GitHub</a>
+                    <a href="https://github.com/FireflyMigration/firefly-doc/blob/master//tmp/Witch/Types/index.md" target="_blank">Edit this page on GitHub</a>
                     <br /> or email us at
                     <a href="mailto:info@fireflymigration.com?Subject=Firefly%20Documentation%20Website" target="_top">info@fireflymigration.com</a>
                 </div>

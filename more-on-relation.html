@@ -53,6 +53,13 @@
    Relations.Add(Shippers, RelationType.Find, Shippers.ShipperID.IsEqualTo(Orders.ShipVia), Shippers.SortByPK_Shippers);
    Relations[Shippers].OrderBy.Reversed = true;
 } </code></pre>
+<h3 id="when-does-the-sort-of-a-relation-matter">When does the sort of a relation matter?</h3>
+<p>The sort (and <code>Reversed</code>) only matters when the relation can match <strong>more than one</strong> row, because the controller uses only the first matching row, and the sort decides which row that is.</p>
+<p>In the example above, many orders point to one shipper (<code>ShipperID</code> is the primary key), so each order matches exactly one <code>Shippers</code> row. Sorting that relation, or reversing it, changes nothing - the example only demonstrates the syntax.</p>
+<p>A case where it does matter is getting a customer's <strong>last order</strong>. In a controller whose main table is <code>Customers</code>, one customer matches many orders:</p>
+<pre data-line="2" class="language-csdiff line-numbers"><code>Relations.Add(Orders, Orders.CustomerID.IsEqualTo(Customers.CustomerID), Orders.SortByCustomerID);
+Relations[Orders].OrderBy.Reversed = true; </code></pre>
+<p><code>SortByCustomerID</code> sorts by <code>CustomerID</code> and then <code>OrderDate</code>, so without <code>Reversed</code> the relation returns the customer's <strong>oldest</strong> order; with <code>Reversed = true</code> it returns the <strong>latest</strong> one.</p>
 <hr />
 <iframe width="560" height="315" src="https://www.youtube.com/embed/9ifSzrZNh4U?list=PL1DEQjXG2xnKwhPzEwuvVkEL7a_D9-pkL" frameborder="0" allowfullscreen></iframe>
 <hr />

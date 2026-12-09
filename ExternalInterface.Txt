@@ -1,0 +1,3702 @@
+==================================
+Firefly.Box.AbortRowEventArgs
+==================================
+.ctor ()
+bool ContinueProcessing {get;set;}
+==================================
+Firefly.Box.AbortRowEventHandler
+==================================
+==================================
+Firefly.Box.Activities
+==================================
+int value__
+Activities Update
+Activities Insert
+Activities Delete
+Activities Browse
+Activities AsParent
+==================================
+Firefly.Box.BeforeIncrementalSearchEventArgs
+==================================
+.ctor (ColumnBase column)
+ColumnBase SearchedColumn {get;}
+bool Cancel {get;set;}
+==================================
+Firefly.Box.BeforeIncrementalSearchHandler
+==================================
+==================================
+Firefly.Box.Bool
+==================================
+string ToString (string format)
+bool Equals (object obj)
+int CompareTo (object obj)
+bool ToBoolean ()
+Bool Cast (object value)
+bool TryCast (object value, Bool& result)
+int ToInt ()
+==================================
+Firefly.Box.BusinessProcess
+==================================
+void LockCurrentRow ()
+void ReadAllRows (Action runForEachRow)
+void PerformCompute ()
+Number Sum (Func`1 valueExperssion)
+Number Sum (NumberColumn column)
+Number Sum (NumberColumn column, FilterBase where)
+Number Sum (Func`1 valueExperssion, FilterBase where)
+Number Get (Func`1 valueExpression)
+Number Get (Func`1 valueExpression, FilterBase where)
+T Get (TypedColumnBase`1 column)
+T Get (TypedColumnBase`1 column, FilterBase where)
+Text Get (Func`1 valueExpression)
+Text Get (Func`1 valueExpression, FilterBase where)
+Int64 Run ()
+Int64 ForEachRow (Action action)
+Int64 ForEachRow (FilterBase where, Action action)
+bool ForFirstRow (Action action)
+bool ForFirstRow (FilterBase where, Action action)
+string ToString ()
+void AddAllColumns ()
+void Raise (Command command, Object[] untypedArgs)
+void Raise (Keys keyCombination, Object[] untypedArgs)
+void Raise (string customCommandKey, Object[] untypedArgs)
+void Invoke (string customCommandKey, Object[] untypedArgs)
+void Invoke (Command command, Object[] untypedArgs)
+void Invoke (CommandWithArgs command)
+void Raise (CommandWithArgs command)
+void MarkRowAsChanged ()
+void Invoke (Keys keyCombination, Object[] untypedArgs)
+void Raise (Command command, ArrayColumn`1 untypedArgs)
+void Raise (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Raise (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (Command command, ArrayColumn`1 untypedArgs)
+void Invoke (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Invoke (Action action)
+Number DeltaOf (Func`1 expression)
+void Exit (ExitTiming timing, Func`1 condition)
+void Exit ()
+void Exit (ExitTiming timing)
+void DeleteRowAfterLeavingItIf (Func`1 condition)
+void BindKeepViewVisibleAfterExit (Func`1 condition)
+.ctor ()
+.ctor (AdvancedSettings advancedSettings)
+bool ReloadRowBeforeGroupEnter {get;set;}
+bool RowChanged {get;}
+GroupCollection Groups {get;}
+EntityCollection Entities {get;}
+LockingStrategy RowLocking {get;set;}
+Int64 Counter {get;}
+TransactionScopes TransactionScope {get;set;}
+TransactionType TransactionType {get;set;}
+Form View {get;set;}
+string Title {get;set;}
+Entity From {get;set;}
+Sort OrderBy {get;set;}
+Activities Activity {get;set;}
+ModuleController Module {get;set;}
+FilterCollection Where {get;}
+FilterCollection NonDbWhere {get;}
+HandlerCollection Handlers {get;}
+bool ShowView {get;set;}
+bool KeepViewVisibleAfterExit {get;set;}
+bool AllowUserAbort {get;set;}
+ColumnCollection Columns {get;}
+int UserInterfaceRefreshInterval {set;}
+int UserInterfaceRefreshRowsInterval {get;set;}
+RelationCollection Relations {get;}
+bool InTransaction {get;}
+Command CurrentHandledCommand {get;}
+string CurrentHandledKey {get;}
+ControlBase CurrentHandledControl {get;}
+Group TransactionScopeGroup {get;set;}
+bool AutoCompute {get;set;}
+bool BindEntireDataviewRowBeforeWhereExpression {get;set;}
+event DatabaseErrorEventHandler PreviewDatabaseError
+event DatabaseErrorEventHandler DatabaseErrorOccurred
+event AbortRowEventHandler AbortRowOccurred
+event Action End
+event Action`1 ProcessingCommand
+event Action Start
+event Action EnterRow
+event Action LeaveRow
+event SavingRowEventHandler SavingRow
+event Action AfterSavingRow
+event Action Load
+event CancelEventHandler BeforeExit
+==================================
+Firefly.Box.BusinessProcess+AdvancedSettings
+==================================
+.ctor ()
+bool AccumulateChangeEventOnReevaluation {get;set;}
+bool BindValuesInActiveControllerContext {get;set;}
+bool SuppressValueBindingInInsertActivity {get;set;}
+bool ConditionalTransaction {get;set;}
+bool SuppressRowLockingInBrowseActivity {get;set;}
+bool ShowEmptyRowValuesWhenNoRows {get;}
+bool ParentViewAccordingToHandlerContext {get;set;}
+bool ProcessExpressionCommandHandlersInOrderWithOtherHandlers {get;set;}
+bool UseChildOpenTransaction {get;set;}
+bool ForceResponsiveUserInterface {get;set;}
+int UserInterfaceUpdateInterval {get;set;}
+==================================
+Firefly.Box.Command
+==================================
+void RefreshBoundMenus ()
+string ToString ()
+Command Expression (Func`1 condition)
+Command CreateTimer (int seconds)
+int GetHashCode ()
+void BindMenuItem (ToolStripButton menuItem)
+void UnbindMenuItem (ToolStripItem item)
+void BindMenuItem (ToolStripMenuItem menuItem)
+Command InputText (string s)
+void UnhandledWithinBusinessProcess (Action rerunAfterBPEnds)
+void SendObjectColumnEventName (ColumnBase objectColumn, Action`1 doThis)
+bool Enabled {get;set;}
+string Name {get;set;}
+Keys Shortcut {get;set;}
+Keys[] AdditionalShortcuts {get;set;}
+event Action EnabledChanged
+Command ExpandTreeNode
+Command CollapseTreeNode
+Command InsertChildNode
+Command GoToFirstChildNode
+Command BeginEditingTreeNodeCaption
+Command Click
+Command GridColumnClick
+Command DoubleClick
+Command ControlValueChanged
+Command MouseEnter
+Command MouseLeave
+Command BeforeControlClick
+Command BeforeWindowClick
+Command WindowResize
+Command WindowMove
+Command SetFocusedControlValueSameAsInPreviousRow
+Command DragStart
+Command DragDrop
+Command ButtonClick
+Command AcceptButtonClick
+Command PlaceCursorAtEndOfTextBox
+Command PlaceCursorAtStartOfTextBox
+Command PlaceCursorAtStartOfLine
+Command PlaceCursorAtEndOfLine
+Command PlaceCursorAfterNextCharacter
+Command PlaceCursorBeforePreviousCharacter
+Command PlaceCursorBeforeNextWord
+Command PlaceCursorBeforeWord
+Command SelectNextCharacter
+Command SelectToFirstCharacter
+Command SelectToLastCharacter
+Command DeleteNextCharacter
+Command DeletePreviousCharacter
+Command PlaceCursorAtNextLineInMultiline
+Command PlaceCursorAtPreviousLineInMultiline
+Command InsertNewLineInMultiline
+Command UndoEditing
+Command Copy
+Command Paste
+Command Cut
+Command SelectAll
+Command ExpandTextBox
+Command AlignRichTextBoxLeft
+Command AlignRichTextBoxRight
+Command AlignRichTextBoxCenter
+Command ToggleRichTextBoxBullet
+Command ChangeColor
+Command ChangeFont
+Command Indent
+Command Help
+Command GoToFirstRow
+Command GoToFirstControl
+Command InsertRow
+Command DeleteRow
+Command GoToLastRow
+Command GoToLastControl
+Command GoToNextControl
+Command GoToNextRow
+Command GoToNextPage
+Command GoToPreviousControl
+Command GoToPreviousRow
+Command GoToPreviousPage
+Command MultiSelectToNextRow
+Command MultiSelectToPreviousRow
+Command MultiSelectToNextPage
+Command MultiSelectToPreviousPage
+Command ToggleCurrentRowMultiSelection
+Command GoToNextRowWhileMultiSelecting
+Command GoToPreviousRowWhileMultiSelecting
+Command GoToNextPageWhileMultiSelecting
+Command GoToPreviousPageWhileMultiSelecting
+Command GoToFirstRowWhileMultiSelecting
+Command GoToLastRowWhileMultiSelecting
+Command MultiSelectAllRows
+Command CancelMultiSelection
+Command GoToBottomGridRow
+Command GoToTopGridRow
+Command UndoChangesInRow
+Command Exit
+Command CloseForm
+Command UndoChangesInRowAndExit
+Command SetFocusedControlValueToNull
+Command Expand
+Command ExitApplication
+Command SwitchToInsertActivity
+Command SwitchToBrowseActivity
+Command SwitchToUpdateActivity
+Command SaveCurrentRow
+Command Select
+Command RepaintForm
+Command RefreshSubForm
+Command ReloadData
+Command NoData
+Command RefreshDisplayedData
+Command SelectNextTabPage
+Command SelectPreviousTabPage
+==================================
+Firefly.Box.CommandWithArgs
+==================================
+.ctor (CustomCommand command, Object[] args)
+CustomCommand Command {get;}
+Object[] Argmuents {get;}
+==================================
+Firefly.Box.Context
+==================================
+void SetNonUIThread ()
+void RunAsMDI (Form mdi, ModuleController module)
+void RunAsMDI (Form mdi, Action runAction)
+void CloseAllTasksAndRun (Action actionToRun)
+Keys Suspend (int milliseconds)
+Keys Suspend (int milliseconds, bool delayWindowActivation)
+void Dispose ()
+void AttachToUIContext (Context context)
+void DetachFromUIContext ()
+void InvokeUICommand (Action command)
+void BeginInvoke (Action action)
+void DiscardPendingCommands ()
+void DiscardPendingCommandsIfOnUIThread ()
+void BeginInvokeDelayed (Action action)
+void CloseAllTasks ()
+void RunExpressionCommands ()
+Context Current {get;}
+IEnumerable`1 ActiveContexts {get;}
+bool Busy {get;}
+TaskCollection ActiveTasks {get;}
+TaskCollection RunningTasks {get;}
+bool CommandsPending {get;}
+object Item {get;set;}
+Thread Thread {get;}
+event FocusedContextChanged FocusedContextChanged
+event Action BusyChanged
+event CancelEventHandler BeforeExit
+==================================
+Firefly.Box.ContextAndSharedValue`1[T]
+==================================
+void SetSharedValue (T value)
+void SetContextValue (T value)
+.ctor (T defValue)
+T Value {get;}
+==================================
+Firefly.Box.ContextStatic`1[T]
+==================================
+T GetValueFromContext (Context context)
+void DisposeAndClearValue ()
+.ctor (Func`1 factory)
+.ctor ()
+T Value {get;set;}
+Func`1 _factory
+==================================
+Firefly.Box.ContextStaticDictionary`2[Tkey,TType]
+==================================
+void Add (Tkey key, TType value)
+void DisposeAndClearValue ()
+bool TryGetValue (Tkey key, TType& value)
+bool TryGetValue (Context context, Tkey key, TType& value)
+bool Remove (Tkey key)
+bool ContainsKey (Tkey key)
+IEnumerator`1 GetEnumerator ()
+.ctor ()
+int Count {get;}
+TType Item {get;set;}
+==================================
+Firefly.Box.CustomCommand
+==================================
+.ctor ()
+.ctor (string name)
+.ctor (string name, Command trigger)
+.ctor (Command trigger)
+.ctor (bool defaultEnabled)
+.ctor (string name, bool defaultEnabled)
+.ctor (Command trigger, bool defaultEnabled)
+.ctor (string name, Command trigger, bool defaultEnabled)
+CustomCommandPrecondition Precondition {get;set;}
+string Key {get;set;}
+CustomCommandAllowInvokeByKey AllowInvokeByKey {get;set;}
+bool CancelTrigger {get;set;}
+==================================
+Firefly.Box.CustomCommandAllowInvokeByKey
+==================================
+int value__
+CustomCommandAllowInvokeByKey FromSameModuleOnly
+CustomCommandAllowInvokeByKey Always
+==================================
+Firefly.Box.CustomCommandPrecondition
+==================================
+int value__
+CustomCommandPrecondition None
+CustomCommandPrecondition SaveControlDataToColumn
+CustomCommandPrecondition LeaveControl
+CustomCommandPrecondition LeaveRow
+CustomCommandPrecondition LeaveRowAndSaveToDatabaseAfterHandlerInvokation
+==================================
+Firefly.Box.Date
+==================================
+int CompareTo (object obj)
+string ToString (string format)
+DateTime ToDateTime ()
+Date FromDateTime (DateTime date)
+void Log (string name, string s)
+string ToString (Date date, string format)
+Date AddYears (int years)
+Date AddMonths (int months)
+Date AddDays (int days)
+Date Parse (string date, string format)
+Date Parse (string date, string format, bool throwInvalidDateException)
+Date Cast (object o)
+bool TryCast (object o, Date& result)
+string ToString ()
+bool Equals (object obj)
+int GetHashCode ()
+bool IsNullOrEmpty (Date d)
+.ctor ()
+.ctor (int year, int month, int day)
+bool EnableJapaneseEraInFormat {get;set;}
+DateTimeFormatInfo DateTimeFormatInfo {get;set;}
+ContextAndSharedValue`1 DateSeperator {get;}
+int TwoDigitYearMax {get;set;}
+Date Empty {get;}
+Date Now {get;}
+DayOfWeek DayOfWeek {get;}
+Date BeginningOfMonth {get;}
+Date BeginningOfYear {get;}
+Date EndOfMonth {get;}
+Date EndOfYear {get;}
+int Year {get;}
+int Day {get;}
+int Month {get;}
+string ContextDefaultFormat {get;set;}
+string SharedDefaultFormat {get;set;}
+==================================
+Firefly.Box.ExitTiming
+==================================
+int value__
+ExitTiming BeforeRow
+ExitTiming AfterRow
+ExitTiming AsSoonAsPossible
+==================================
+Firefly.Box.FocusedContextChanged
+==================================
+==================================
+Firefly.Box.Group
+==================================
+ColumnBase Column {get;}
+event Action Enter
+event Action Leave
+==================================
+Firefly.Box.Handler
+==================================
+void BindEnabled (Func`1 condition)
+void RegisterCalledTask (CachedTask`1 cachedTaskBase)
+void RegisterCalledTask (CachedTask`1 cachedTaskBase, Func`1 condition)
+void SendObjectColumnEventName (ColumnBase comColumn, Action`1 doThis)
+HandlerScope Scope {get;set;}
+ColumnCollection Parameters {get;}
+event HandlerInvokeHandler Invokes
+==================================
+Firefly.Box.HandlerScope
+==================================
+int value__
+HandlerScope CurrentTaskOnly
+HandlerScope CurrentContext
+HandlerScope UnhandledCustomCommandInModule
+==================================
+Firefly.Box.IncrementalSearchEventArgs
+==================================
+.ctor (FilterBase filter)
+FilterBase Filter {get;}
+==================================
+Firefly.Box.IncrementalSearchHandler
+==================================
+==================================
+Firefly.Box.IParameterBase
+==================================
+ColumnBase GetColumn ()
+object GetRawValue ()
+==================================
+Firefly.Box.LockingStrategy
+==================================
+int value__
+LockingStrategy None
+LockingStrategy OnRowLoading
+LockingStrategy OnRowSaving
+LockingStrategy OnUserEdit
+==================================
+Firefly.Box.Number
+==================================
+Number Create (int value)
+Number Create (Int16 value)
+bool IsNullOrZero (Number n)
+Decimal ToDecimal ()
+bool Equals (object obj)
+string ToString ()
+int CompareTo (object obj)
+Number Cast (object basedOn)
+bool TryCast (object basedOn, Number& n)
+Number Parse (string s)
+Number Parse (string text, string format)
+string ToString (string format)
+Number Create (Decimal value)
+Number Create (Double value)
+Number Create (Single value)
+Number Create (Int64 value)
+Number Zero {get;}
+bool TruncateMathTo18Digits {get;set;}
+ContextAndSharedValue`1 DecimalSeperator {get;}
+ContextAndSharedValue`1 ReplacePeriodWithDecimalSeperatorOnUserInput {get;}
+ContextAndSharedValue`1 GroupSeperator {get;}
+==================================
+Firefly.Box.Number+DecimalNumber
+==================================
+Decimal ToDecimal ()
+int GetHashCode ()
+.ctor (Decimal number)
+.ctor (Double number)
+.ctor (Int64 number)
+int constructorCount
+==================================
+Firefly.Box.Number+IntNumber
+==================================
+int GetHashCode ()
+Decimal ToDecimal ()
+.ctor (int val)
+==================================
+Firefly.Box.Relation
+==================================
+void AddAllColumns ()
+void BindEnabled (Func`1 condition)
+void NotifyRowWasFoundTo (BoolColumn loadListener)
+void NotifyRowWasFoundTo (NumberColumn loadListener)
+void Associate (ColumnBase[] columns)
+void SetOriginalValuesForColumns ()
+.ctor (Entity entity, FilterBase where, Sort orderBy)
+.ctor (Entity entity, RelationType type, FilterBase where)
+.ctor (Entity entity, RelationType type, Sort orderBy)
+.ctor (Entity entity, RelationType type)
+.ctor (Entity entity, FilterBase where)
+.ctor (Entity entity, Sort orderBy)
+.ctor (Entity entity)
+.ctor (Entity entity, RelationType type, FilterBase where, Sort orderBy)
+Entity From {get;}
+RelationType Type {get;}
+Sort OrderBy {get;set;}
+FilterCollection Where {get;}
+bool Enabled {get;set;}
+bool RowFound {get;}
+bool RecomputeOnNotifyRowWasFoundToParentColumn {get;set;}
+ColumnBase[] __RecomputePath {get;}
+event RelationLoadHandler Load
+==================================
+Firefly.Box.RelationType
+==================================
+int value__
+RelationType Find
+RelationType Insert
+RelationType InsertIfNotFound
+RelationType Join
+RelationType OuterJoin
+==================================
+Firefly.Box.RowsProgressEventArgs
+==================================
+.ctor ()
+int Rows {get;set;}
+bool Done {get;set;}
+==================================
+Firefly.Box.RowsProgressHandler
+==================================
+==================================
+Firefly.Box.Sort
+==================================
+void Clear ()
+Sort Clone ()
+void Add (ColumnBase[] columns)
+void Add (ColumnBase column, SortDirection direction)
+void Add (SortSegment segment)
+string ToString ()
+.ctor (ColumnBase[] columns)
+SortSegmentCollection Segments {get;}
+string Caption {get;set;}
+string Name {get;set;}
+bool Unique {get;set;}
+bool Reversed {get;set;}
+==================================
+Firefly.Box.SortDirection
+==================================
+int value__
+SortDirection Ascending
+SortDirection Descending
+==================================
+Firefly.Box.SortSegment
+==================================
+string ToString ()
+.ctor (ColumnBase column, SortDirection direction)
+ColumnBase Column {get;}
+SortDirection Direction {get;}
+==================================
+Firefly.Box.Text
+==================================
+int CompareTo (object obj)
+IEnumerator`1 GetEnumerator ()
+string ToString ()
+int GetHashCode ()
+bool Equals (object obj)
+bool Equals (Text b)
+Text Cast (object basedOn)
+bool TryCast (object basedOn, Text& result)
+Text Replace (Text textToLookFor, Text textToReplace)
+int IndexOf (Char p)
+bool Contains (Text textToLookFor)
+Text Trim ()
+Text Trim (Char c)
+Text PadRight (int totalWidth)
+Text Remove (int fromPosition)
+Text TrimEnd ()
+Text TrimEnd (Char c)
+Text TrimStart ()
+Text TrimStart (Char c)
+Text Left (int numOfChars)
+Text ToLower ()
+Text Reverse ()
+string ToString (string format)
+Text ToText (string format)
+Text ToUpper ()
+Text ToUpper (CultureInfo culture)
+int IndexOf (Text textToLookFor)
+Text Right (int numOfChars)
+Text Substring (int fromPosition)
+Text Substring (int fromPosition, int length)
+Text Insert (Text textToInsert, int position, int length)
+Text Remove (int fromPosition, int length)
+bool IsNullOrEmpty (Text t)
+bool IsNullOrWhiteSpace (string s)
+bool StartsWith (string value)
+int Compare (Text a, Text b)
+.ctor (string s)
+.ctor (Text text, int count)
+.ctor (Char c, int count)
+bool StopProcessingFormatOnCharF {get;set;}
+int Length {get;}
+ITextComparer TextComparer {get;set;}
+Char Item {get;}
+Text Empty {get;}
+==================================
+Firefly.Box.Text+DefaultTextComparer
+==================================
+bool StartsWith (string theString, string theSubstring)
+int TrimAndCompare (string a, int additionalSpacesA, string b, int additionalSpacesB)
+bool AreEqualTrim (string a, string b)
+bool AreEqualOrdinalTrim (string a, string b)
+.ctor ()
+==================================
+Firefly.Box.Text+ITextComparer
+==================================
+bool StartsWith (string theString, string theSubstring)
+int TrimAndCompare (string a, int additionalSpacesA, string b, int additionalSpacesB)
+bool AreEqualTrim (string a, string b)
+bool AreEqualOrdinalTrim (string a, string b)
+==================================
+Firefly.Box.Time
+==================================
+DateTime AddToDateTime (DateTime dateTime)
+Time AddHours (Double hours)
+Time AddMinutes (Double minutes)
+Time AddSeconds (Number seconds)
+Time FromDateTime (DateTime date)
+Time Cast (object basedOn)
+bool TryCast (object o, Time& result)
+Time Parse (string source, string format)
+string ToString (Time time, string format)
+int CompareTo (object obj)
+string ToString (string format)
+bool Equals (object obj)
+int GetHashCode ()
+string ToString ()
+bool IsNullOrStartOfDay (Time t)
+.ctor (int hours, int minutes, int seconds)
+.ctor ()
+Time Now {get;}
+int Hour {get;}
+int Minute {get;}
+int Second {get;}
+Int64 TotalSeconds {get;}
+Time StartOfDay {get;}
+==================================
+Firefly.Box.TransactionScopes
+==================================
+int value__
+TransactionScopes LeaveRow
+TransactionScopes SavingRow
+TransactionScopes SaveToDatabase
+TransactionScopes None
+TransactionScopes RowLocking
+TransactionScopes Row
+TransactionScopes Task
+TransactionScopes Group
+==================================
+Firefly.Box.TransactionType
+==================================
+int value__
+TransactionType Database
+TransactionType Inherit
+TransactionType Virtual
+TransactionType NewVirtual
+==================================
+Firefly.Box.UIController
+==================================
+void LockCurrentRow ()
+void RefreshWhere ()
+void DenyUndoForCurrentRow ()
+void SaveRowAndDo (Action`1 action)
+void Exit (ExitTiming timing, Func`1 condition)
+void Exit (ExitTiming timing)
+void Exit ()
+void VisitFlow (IFlowVisitor visitor)
+void BindGoToToNextRowAfterLastControl (Func`1 condition)
+void BindSortOnIncrementalSearch (Func`1 condition)
+void BindReloadDataAfterSavingRow (Func`1 condition)
+void BindForceSaveRow (Func`1 condition)
+void DeleteRowAfterLeavingItIf (Func`1 condition)
+void BindAllowDelete (Func`1 condition)
+void ReadAllRows (Action runForEachRow)
+void MarkRowAsChanged ()
+void Run ()
+string ToString ()
+void AddAllColumns ()
+Number DeltaOf (Func`1 expression)
+void Raise (Command command, Object[] untypedArgs)
+void Raise (Keys keyCombination, Object[] untypedArgs)
+void Raise (string customCommandKey, Object[] untypedArgs)
+void Invoke (string customCommandKey, Object[] untypedArgs)
+void Invoke (Command command, Object[] untypedArgs)
+void Invoke (CommandWithArgs command)
+void Raise (CommandWithArgs command)
+void Invoke (Keys keyCombination, Object[] untypedArgs)
+void Raise (Command command, ArrayColumn`1 untypedArgs)
+void Raise (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Raise (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (Command command, ArrayColumn`1 untypedArgs)
+void Invoke (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Invoke (Action action)
+void BindAllowInsert (Func`1 condition)
+void BindAllowUpdate (Func`1 condition)
+void BindAllowActivitySwitch (Func`1 condition)
+void BindAllowBrowse (Func`1 condition)
+void BindAllowIncrementalSearch (Func`1 condition)
+void BindKeepViewVisibleAfterExit (Func`1 condition)
+.ctor ()
+.ctor (AdvancedSettings advancedSettings)
+HandlerCollection Handlers {get;}
+LockingStrategy RowLocking {get;set;}
+TransactionScopes TransactionScope {get;set;}
+Form View {get;set;}
+bool AllowInsertInUpdateActivity {get;set;}
+string Title {get;set;}
+Entity From {get;set;}
+Sort OrderBy {get;set;}
+Activities Activity {get;set;}
+bool ExitedBecauseThereAreNoRowsAndInsertActivityIsNotAllowed {get;set;}
+ModuleController Module {get;set;}
+FilterCollection Where {get;}
+FilterCollection NonDbWhere {get;}
+FilterCollection StartOnRowWhere {get;}
+bool AllowInsert {get;set;}
+bool AllowUpdate {get;set;}
+bool AllowBrowse {get;set;}
+bool SwitchToInsertWhenNoRows {get;set;}
+bool AllowIncrementalSearch {get;set;}
+bool KeepViewVisibleAfterExit {get;set;}
+ColumnCollection Columns {get;}
+EntityCollection Entities {get;}
+bool ReevaluateBindValueAndRelationsOnEnterRow {get;set;}
+bool AllowActivitySwitch {get;set;}
+RelationCollection Relations {get;}
+bool InTransaction {get;}
+bool RowChanged {get;}
+bool GoToToNextRowAfterLastControl {get;set;}
+bool SortOnIncrementalSearch {get;set;}
+bool AllowSelect {get;set;}
+bool StartFromLastRow {get;set;}
+bool ReloadDataAfterSavingRow {get;set;}
+bool ForceSaveRow {get;set;}
+bool AllowDelete {get;set;}
+Command CurrentHandledCommand {get;}
+string CurrentHandledKey {get;}
+ControlBase CurrentHandledControl {get;}
+bool NoData {get;}
+bool PreloadData {get;set;}
+CachedRowsInfo CachedRowsInfo {get;}
+TransactionType TransactionType {get;set;}
+bool ReloadDataAfterUpdatingOrderByColumns {get;set;}
+bool StartFromFirstRowIfStartOnRowWhereFails {get;set;}
+bool ReloadDataOnReEntry {get;set;}
+event DatabaseErrorEventHandler PreviewDatabaseError
+event DatabaseErrorEventHandler DatabaseErrorOccurred
+event Action ActivityChanged
+event StartOnRowWhereErrorHandler StartOnRowWhereError
+event Action End
+event Action`1 ProcessingCommand
+event Action Start
+event Action Load
+event Action Activated
+event Action Deactivated
+event Action IllegalActivity
+event Action RowChanging
+event CancelEventHandler Deleting
+event CancelEventHandler Undoing
+event CancelEventHandler ExitingAfterFailedReactivatingInvalidatedControl
+event Action EnterRow
+event Action AfterSavingRow
+event SavingRowEventHandler SavingRow
+event Action LeaveRow
+event Action NoDataStateEntered
+event CancelEventHandler BeforeExit
+event IncrementalSearchHandler IncrementalSearch
+event BeforeIncrementalSearchHandler BeforeIncrementalSearch
+==================================
+Firefly.Box.UIController+AdvancedSettings
+==================================
+UserFlow UseUserFlow ()
+.ctor ()
+bool UseFlowModeTabForMouseFlowMovement {get;set;}
+bool SuppressRowLockingInBrowseActivity {get;set;}
+bool ConditionalTransaction {get;set;}
+KeepNewRowValuesVisibleAfterExit KeepNewRowValuesVisibleAfterExit {get;set;}
+bool ShowEmptyRowValuesWhenNoRows {get;set;}
+bool AccumulateChangeEventOnReevaluation {get;set;}
+bool ParentViewAccordingToHandlerContext {get;set;}
+bool ProcessExpressionCommandHandlersInOrderWithOtherHandlers {get;set;}
+bool StayInInsertActivityIfUpdateNotAllowed {get;set;}
+bool UseChildOpenTransaction {get;set;}
+bool EnableGotoFirstRowCommandWhenCurrentRowIsFirst {get;set;}
+bool EnableGotoLastRowCommandWhenCurrentRowIsLast {get;set;}
+bool BindValuesInActiveControllerContext {get;set;}
+bool DisableClosingByClickOnParent {get;set;}
+bool SuppressEndOnExitAfterRollbackExceptionWithoutTransactionWhileInInsertActivity {get;set;}
+bool SuppressInputValidationOfFocusedControlWhenClosingByClickOnParentAndRowHasNotChanged {get;set;}
+bool ForceInputValidationOfFocusedControlWhenLeavingRow {get;set;}
+bool ProcessFlowBeforeQueuedEventsAfterExitingSubForm {get;set;}
+bool HideReloadedRowsNotMatchingWhere {get;set;}
+bool UndoChangesInRowRevertsControllerState {get;set;}
+bool CheckExitBeforeRowWhenNoRows {get;set;}
+event RowsProgressHandler SortingRows
+event RowsProgressHandler FindingRows
+==================================
+Firefly.Box.Advanced.CachedRowsInfo
+==================================
+.ctor (int count, int position)
+int Count {get;}
+int Position {get;}
+==================================
+Firefly.Box.Advanced.CancelEventArgs
+==================================
+.ctor ()
+bool Cancel {get;set;}
+==================================
+Firefly.Box.Advanced.CancelEventHandler
+==================================
+==================================
+Firefly.Box.Advanced.ColumnNotAddedToColumnCollection
+==================================
+==================================
+Firefly.Box.Advanced.Comparer
+==================================
+int Compare (object a, object b)
+int Compare (object a, object b, bool throwExceptions)
+bool Equal (object a, object b)
+==================================
+Firefly.Box.Advanced.DataTypeBase
+==================================
+int CompareTo (object obj)
+string ToString (string format)
+string ToString (string format, IFormatProvider formatProvider)
+==================================
+Firefly.Box.Advanced.FlowAbortException
+==================================
+void DoNotClearEvents ()
+.ctor (string message)
+.ctor (string message, string title)
+.ctor ()
+string Title {get;set;}
+==================================
+Firefly.Box.Advanced.FromNotSetInTreeViewTaskException
+==================================
+.ctor ()
+==================================
+Firefly.Box.Advanced.GroupCollection
+==================================
+Group Add (ColumnBase monitoredColumn)
+int Count {get;}
+Group Item {get;}
+==================================
+Firefly.Box.Advanced.HandlerCollection
+==================================
+Handler Add (ComColumn`1 column, string eventName, HandlerScope scope)
+Handler Add (ComColumn`1 column, string eventName)
+Handler Add (string eventName, HandlerScope scope)
+Handler Add (string eventName)
+Handler Add (Keys keyCombination, HandlerScope scope)
+Handler Add (Keys keyCombination)
+Handler Add (Keys keyCombination, ControlBase triggeringControl, HandlerScope scope)
+Handler Add (Keys keyCombination, ControlBase triggeringControl)
+Handler Add (Keys keyCombination, Predicate`1 ifControlMatches, HandlerScope scope)
+Handler Add (Keys keyCombination, Predicate`1 ifControlMatches)
+Handler Add (Keys keyCombination, string triggeringControlTag, HandlerScope scope)
+Handler Add (Keys keyCombination, string triggeringControlTag)
+Handler Add (Command triggeringCommand, HandlerScope scope)
+Handler Add (Command triggeringCommand)
+Handler Add (Command triggeringCommand, ControlBase triggeringControl, HandlerScope scope)
+Handler Add (Command triggeringCommand, ControlBase triggeringControl)
+Handler Add (Command triggeringCommand, string triggeringControlTag, HandlerScope scope)
+Handler Add (Command triggeringCommand, string triggeringControlTag)
+Handler Add (Command triggeringCommand, Predicate`1 ifControlMatches, HandlerScope scope)
+Handler Add (Command triggeringCommand, Predicate`1 ifControlMatches)
+DatabaseErrorHandler AddDatabaseErrorHandler (DatabaseErrorType triggeringError, HandlerScope scope)
+DatabaseErrorHandler AddDatabaseErrorHandler (DatabaseErrorType triggeringError)
+IEnumerator GetEnumerator ()
+int Count {get;}
+==================================
+Firefly.Box.Advanced.HandlerInvokeEventArgs
+==================================
+.ctor ()
+bool Handled {get;set;}
+==================================
+Firefly.Box.Advanced.HandlerInvokeHandler
+==================================
+==================================
+Firefly.Box.Advanced.ICanBeTranslatedToByteArray
+==================================
+Byte[] ToByteArray ()
+object FromByteArray (Byte[] ba)
+==================================
+Firefly.Box.Advanced.IllegalActivityException
+==================================
+.ctor (Activities activity)
+Activities Activity {get;}
+==================================
+Firefly.Box.Advanced.InUIException
+==================================
+.ctor ()
+.ctor (Exception innerException)
+==================================
+Firefly.Box.Advanced.ITask
+==================================
+Form View {get;}
+Activities Activity {get;}
+string Title {get;}
+ColumnCollection Columns {get;}
+EntityCollection Entities {get;}
+bool InTransaction {get;}
+Command CurrentHandledCommand {get;}
+string CurrentHandledKey {get;}
+ControlBase CurrentHandledControl {get;}
+LockingStrategy RowLocking {get;}
+==================================
+Firefly.Box.Advanced.KeepNewRowValuesVisibleAfterExit
+==================================
+int value__
+KeepNewRowValuesVisibleAfterExit No
+KeepNewRowValuesVisibleAfterExit Yes
+KeepNewRowValuesVisibleAfterExit IfRowWasEntered
+KeepNewRowValuesVisibleAfterExit Always
+==================================
+Firefly.Box.Advanced.ModuleController
+==================================
+void AddReference (ModuleController moduleController)
+void Exit (Func`1 condition)
+void Exit ()
+void Run ()
+void Raise (Command command, Object[] untypedArgs)
+void Raise (Keys keyCombination, Object[] untypedArgs)
+void Invoke (string customCommandKey, Object[] untypedArgs)
+void Invoke (Command command, Object[] untypedArgs)
+void Invoke (Keys keyCombination, Object[] untypedArgs)
+void Invoke (CommandWithArgs command)
+void Raise (CommandWithArgs command)
+void Raise (string customCommandKey, Object[] untypedArgs)
+void Raise (Command command, ArrayColumn`1 untypedArgs)
+void Raise (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Invoke (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (Command command, ArrayColumn`1 untypedArgs)
+void Invoke (Keys keyCombination, ArrayColumn`1 untypedArgs)
+void Raise (string customCommandKey, ArrayColumn`1 untypedArgs)
+void Invoke (Action action)
+void RunAction (Action action)
+.ctor ()
+.ctor (AdvancedSettings settings)
+HandlerCollection Handlers {get;}
+Form View {get;set;}
+string Title {get;set;}
+bool ShowView {get;set;}
+ColumnCollection Columns {get;}
+EntityCollection Entities {get;}
+RelationCollection Relations {get;}
+Command CurrentHandledCommand {get;}
+string CurrentHandledKey {get;}
+ControlBase CurrentHandledControl {get;}
+event Action End
+event Action Start
+event Action`1 ProcessingCommand
+event Action Load
+event DatabaseErrorEventHandler PreviewDatabaseError
+event DatabaseErrorEventHandler DatabaseErrorOccurred
+==================================
+Firefly.Box.Advanced.ModuleController+AdvancedSettings
+==================================
+.ctor ()
+bool ParentViewAccordingToHandlerContext {get;set;}
+bool ProcessExpressionCommandHandlersInOrderWithOtherHandlers {get;set;}
+bool AccumulateChangeEventOnReevaluation {get;set;}
+bool BindValuesInActiveControllerContext {get;set;}
+==================================
+Firefly.Box.Advanced.RelationCollection
+==================================
+void Add (Relation relation)
+Relation Add (Entity entity, RelationType type, FilterBase where, Sort orderBy)
+Relation Add (Entity entity, FilterBase where, Sort orderBy)
+Relation Add (Entity entity, RelationType type, FilterBase where)
+Relation Add (Entity entity, RelationType type, Sort orderBy)
+Relation Add (Entity entity, RelationType type)
+Relation Add (Entity entity, FilterBase where)
+Relation Add (Entity entity, Sort orderBy)
+Relation Add (Entity entity)
+IEnumerator`1 GetEnumerator ()
+int Count {get;}
+Relation Item {get;}
+Relation Item {get;}
+==================================
+Firefly.Box.Advanced.RelationLoadHandler
+==================================
+==================================
+Firefly.Box.Advanced.SavingRowEventArgs
+==================================
+.ctor ()
+bool Cancel {get;set;}
+bool CancelAndUndo {get;set;}
+==================================
+Firefly.Box.Advanced.SavingRowEventHandler
+==================================
+==================================
+Firefly.Box.Advanced.SortSegmentCollection
+==================================
+bool Contains (SortSegment segment)
+bool Contains (ColumnBase column)
+void Add (ColumnBase[] columns)
+void Add (ColumnBase column, SortDirection direction)
+void Add (SortSegment segment)
+IEnumerator`1 GetEnumerator ()
+void Clear ()
+void Insert (int index, SortSegment sortSegment)
+.ctor ()
+SortSegment Item {get;}
+int Count {get;}
+==================================
+Firefly.Box.Advanced.StartOnRowWhereErrorEventArgs
+==================================
+.ctor (bool repositionToFirstRow)
+bool RepositionToFirstRow {get;}
+==================================
+Firefly.Box.Advanced.StartOnRowWhereErrorHandler
+==================================
+==================================
+Firefly.Box.Advanced.TaskCollection
+==================================
+IEnumerator`1 GetEnumerator ()
+int Count {get;}
+ITask Item {get;}
+==================================
+Firefly.Box.Advanced.TaskInitializationException
+==================================
+==================================
+Firefly.Box.Advanced.TemplateView
+==================================
+bool IsColumnEmpty (ColumnBase column)
+void SetEmptyColumn (ColumnBase column, bool value)
+void Run (Action runAfterClearingUI)
+void Exit ()
+==================================
+Firefly.Box.Advanced.UIOptions
+==================================
+void ReloadData ()
+void GoToDefaultRow ()
+void GoToLastRow ()
+void GoToFirstRow ()
+void GoToPreviouslyParkedRow ()
+void GoToRowAccordingToStartOnRowWhere ()
+void GoToRow (FilterBase usingThisFilter)
+void GoToRow (FilterBase usingThisFilter, bool ifNotFoundGoToPreviouslyParkedRow)
+void GoToNextRow ()
+void GoToPreviousRow ()
+void ReloadData (bool repositionGridToStartOnRowPosition)
+TemplateView TemplateView {get;}
+==================================
+Firefly.Box.Data.ArrayColumn`1[dataType]
+==================================
+bool TrySetValue (int position, object value)
+Byte[] ToByteArray ()
+.ctor (TypedColumnBase`1 column)
+.ctor (TypedColumnBase`1 column, string name)
+int Length {get;}
+==================================
+Firefly.Box.Data.BoolColumn
+==================================
+.ctor ()
+.ctor (string name)
+.ctor (string name, string format)
+.ctor (string name, string format, string caption)
+==================================
+Firefly.Box.Data.ByteArrayColumn
+==================================
+string ToString ()
+string ToStringForRichTextBox ()
+string ToString (Byte[] value)
+Byte[] FromString (string value)
+Byte[] FromString (TextColumn column)
+.ctor (string name, string caption)
+.ctor (string name)
+.ctor ()
+==================================
+Firefly.Box.Data.DateColumn
+==================================
+FilterBase IsEqualTo (int year, int month, int day)
+FilterBase IsGreaterOrEqualTo (int year, int month, int day)
+FilterBase IsLessOrEqualTo (int year, int month, int day)
+FilterBase IsGreaterThan (int year, int month, int day)
+FilterBase IsLessThan (int year, int month, int day)
+Date AddDays (int days)
+Date AddMonths (int months)
+Date AddYears (int years)
+DateTime ToDateTime ()
+void AddDeltaOf (Func`1 expression)
+.ctor ()
+.ctor (string name)
+.ctor (string name, string format)
+.ctor (string name, string format, string caption)
+TimeColumn TimeColumnForDateTimeStorage {get;set;}
+Date BeginningOfMonth {get;}
+Date BeginningOfYear {get;}
+int Day {get;}
+DayOfWeek DayOfWeek {get;}
+Date EndOfMonth {get;}
+Date EndOfYear {get;}
+int Month {get;}
+int Year {get;}
+==================================
+Firefly.Box.Data.DateTimeColumn
+==================================
+.ctor ()
+.ctor (string name)
+.ctor (string name, string caption)
+==================================
+Firefly.Box.Data.Entity
+==================================
+string ToString ()
+void SetPrimaryKey (ColumnBase[] columns)
+IRowsSource GetRowsSourceUnderConstruction ()
+bool Exists ()
+Int64 CountRows ()
+void Drop ()
+void Truncate ()
+void ClearRelationCache ()
+.ctor (string entityName, IEntityDataProvider dataProvider)
+.ctor (string entityName, string caption, IEntityDataProvider dataProvider)
+bool CheckDuplicateIndex {get;set;}
+bool Cached {get;set;}
+bool ReuseSelectResultOnPaging {get;set;}
+bool CacheNonUniqueResults {get;set;}
+bool CacheEmptyResults {get;set;}
+string EntityName {get;set;}
+SortCollection Indexes {get;}
+string Caption {get;set;}
+ColumnBase[] PrimaryKeyColumns {get;}
+ColumnBase IdentityColumn {get;set;}
+bool AllowRowLocking {get;set;}
+ColumnCollection Columns {get;}
+bool ReadOnly {get;set;}
+==================================
+Firefly.Box.Data.Entity+PrimaryKeyAttribute
+==================================
+.ctor ()
+bool Identity {get;set;}
+==================================
+Firefly.Box.Data.EnumColumn`1[enumType]
+==================================
+.ctor ()
+.ctor (string name)
+.ctor (string name, string caption)
+==================================
+Firefly.Box.Data.NumberColumn
+==================================
+void AddDeltaOf (Func`1 expression)
+.ctor ()
+.ctor (string name)
+.ctor (string name, string format)
+.ctor (string name, string format, string caption)
+NumberFormatInfo FormatInfo {get;}
+==================================
+Firefly.Box.Data.TextColumn
+==================================
+FilterBase StartsWith (Text value)
+FilterBase StartsWith (Func`1 expression)
+Text Flip ()
+Text ToLower ()
+Text ToUpper ()
+Text ToUpper (CultureInfo culture)
+Text Trim ()
+Text TrimEnd ()
+Text TrimStart ()
+int IndexOf (Text textToLookFor)
+Text Right (int numOfChars)
+Text Left (int numOfChars)
+Text Substring (int fromPosition)
+Text Substring (int fromPosition, int length)
+bool Equals (object obj)
+int GetHashCode ()
+.ctor ()
+.ctor (string name)
+.ctor (string name, string format)
+.ctor (string name, string format, string caption)
+TextFormatInfo FormatInfo {get;}
+==================================
+Firefly.Box.Data.TimeColumn
+==================================
+Time AddHours (Double hours)
+Time AddMinutes (Double minutes)
+Time AddSeconds (int seconds)
+void AddDeltaOf (Func`1 expression)
+.ctor ()
+.ctor (string name)
+.ctor (string name, string format)
+.ctor (string name, string format, string caption)
+int Hour {get;}
+int Minute {get;}
+int Second {get;}
+Int64 TotalSeconds {get;}
+DateColumn DateColumnForDateTimeStorage {get;set;}
+==================================
+Firefly.Box.Data.Advanced.AbortAllTasksException
+==================================
+.ctor (Exception innerException)
+==================================
+Firefly.Box.Data.Advanced.AbortTaskException
+==================================
+.ctor (Exception innerException)
+==================================
+Firefly.Box.Data.Advanced.ColumnBase
+==================================
+void SaveYourValueToDb (IValueSaver handler)
+object GetValueFromDB (IValueLoader loader)
+IValue LoadFrom (IValueLoader loader)
+string ToString (string format, IFormatProvider formatProvider)
+string ToString (string format)
+bool CanYouBeQueried ()
+void ResetToDefaultValue ()
+object Parse (string value, string format)
+bool WasSet {get;}
+string Caption {get;set;}
+string DisplayName {get;set;}
+string NullDisplayText {get;set;}
+bool AllowNull {get;set;}
+object OriginalValue {get;}
+object Value {get;set;}
+object DefaultValue {get;}
+Entity Entity {get;}
+string Name {get;set;}
+bool DbReadOnly {get;set;}
+bool ExcludeFromDbWhere {get;set;}
+bool OnChangeMarkRowAsChanged {get;set;}
+bool AfterExpandGoToNextControl {get;set;}
+string Format {get;set;}
+FormatInfo FormatInfo {get;}
+ColumnBase[] __RecomputePath {get;}
+string InputRange {get;set;}
+event Action ValueChanged
+event Action Expand
+==================================
+Firefly.Box.Data.Advanced.ColumnCollection
+==================================
+bool Contains (ColumnBase column)
+void Add (ColumnBase[] columns)
+TypedColumnBase`1 Add (TypedColumnBase`1 column)
+ColumnBase[] ToArray ()
+IEnumerator`1 GetEnumerator ()
+int Count {get;}
+ColumnBase Item {get;}
+ColumnBase Item {get;}
+==================================
+Firefly.Box.Data.Advanced.CustomColumnBase`1[dataType]
+==================================
+.ctor (string name, string format, string caption, dataType defaultValue)
+.ctor (string name, string format, dataType defaultValue)
+.ctor (string name, dataType defaultValue)
+==================================
+Firefly.Box.Data.Advanced.CustomFilterCollector
+==================================
+==================================
+Firefly.Box.Data.Advanced.DynamicFilter
+==================================
+.ctor (Action`1 addToInnerWhere)
+bool IsEmpty {get;}
+==================================
+Firefly.Box.Data.Advanced.EntityCollection
+==================================
+void Add (Entity entity)
+IEnumerator`1 GetEnumerator ()
+Entity Item {get;}
+int Count {get;}
+==================================
+Firefly.Box.Data.Advanced.FilterBase
+==================================
+FilterBase CreateConditionedFilter (Func`1 condition, FilterBase filter)
+bool IsTrue (FilterBase filter)
+bool IsTrue (FilterBase filter, bool ignoreWildCards)
+FilterBase Or (FilterBase filter)
+FilterBase And (FilterBase filter)
+IFilter GetIFilter (FilterBase filter, bool supportWildCard, Entity[] e)
+==================================
+Firefly.Box.Data.Advanced.FilterCollection
+==================================
+void Add (Func`1 expression)
+void Add (FilterBase filter)
+void Add (string customFilter, Object[] args)
+void Add (ICustomFilterMember filter)
+void Clear ()
+.ctor (IEnumerable`1 filters)
+.ctor (FilterBase[] filters)
+.ctor ()
+bool IsEmpty {get;}
+Func`3 FilterToDebugString
+==================================
+Firefly.Box.Data.Advanced.FormatInfo
+==================================
+int MaxLength {get;}
+==================================
+Firefly.Box.Data.Advanced.ICustomFilterMember
+==================================
+void SendFilterTo (CustomFilterCollector sendFilterString)
+==================================
+Firefly.Box.Data.Advanced.IEntityOnSavingRowEventArgs
+==================================
+Activities Activity {get;}
+==================================
+Firefly.Box.Data.Advanced.NumberFormatInfo
+==================================
+.ctor (string format)
+int DecimalDigits {get;}
+int WholeDigits {get;}
+int TotalDigits {get;}
+int Precision {get;}
+int Scale {get;}
+bool SupportsMinus {get;}
+==================================
+Firefly.Box.Data.Advanced.RollbackException
+==================================
+.ctor (bool recover)
+.ctor (bool recover, string message, Exception innerException)
+bool Recover {get;}
+==================================
+Firefly.Box.Data.Advanced.RowWasChangedException
+==================================
+.ctor (string message, Info[] info)
+Info[] ColumnValues {get;}
+==================================
+Firefly.Box.Data.Advanced.RowWasChangedException+Info
+==================================
+ColumnBase Column
+object DatabaseValue
+object InMemoryValue
+bool Changed
+==================================
+Firefly.Box.Data.Advanced.RowWasChangedHelper
+==================================
+RowWasChangedException CreateExcpetion ()
+string ToString ()
+.ctor ()
+==================================
+Firefly.Box.Data.Advanced.SortCollection
+==================================
+void Add (Sort[] orderBy)
+int IndexOf (Sort item)
+IEnumerator`1 GetEnumerator ()
+void Clear ()
+Sort Item {get;}
+int Count {get;}
+==================================
+Firefly.Box.Data.Advanced.TextFormatHelper
+==================================
+string ToUpper (string x)
+string ToLower (string x)
+.ctor ()
+==================================
+Firefly.Box.Data.Advanced.TextFormatInfo
+==================================
+Text ToFormattedText (Text text, Text format, TextFormatHelper formatHelper)
+.ctor (string format)
+int MaxDataLength {get;}
+bool RightToLeft {get;}
+int MaxTextLength
+==================================
+Firefly.Box.Data.Advanced.TypedColumnBase`1[dataType]
+==================================
+FilterBase IsGreaterThan (Func`1 to)
+FilterBase IsLessThan (Func`1 to)
+TypedColumnBase`1 BindValue (Func`1 expression)
+TypedColumnBase`1 BindValue (TypedColumnBase`1 column)
+TypedColumnBase`1 BindValueToColumnChange (Func`1 expression, ColumnBase[] affectingColumns)
+bool Equals (object obj)
+int GetHashCode ()
+string ToString ()
+string ToString (string format)
+object Parse (string value, string format)
+void SaveYourValueToDb (IValueSaver handler)
+object GetValueFromDB (IValueLoader loader)
+IValue LoadFrom (IValueLoader loader)
+void ResetToDefaultValue ()
+FilterBase IsEqualTo (Func`1 to)
+FilterBase IsBetween (Func`1 from, Func`1 to)
+FilterBase IsGreaterOrEqualTo (Func`1 to)
+FilterBase IsDifferentFrom (Func`1 from)
+FilterBase IsEqualTo (TypedColumnBase`1 to)
+FilterBase IsBetween (Func`1 from, TypedColumnBase`1 to)
+FilterBase IsBetween (TypedColumnBase`1 from, Func`1 to)
+FilterBase IsBetween (dataType from, TypedColumnBase`1 to)
+FilterBase IsBetween (TypedColumnBase`1 from, dataType to)
+FilterBase IsBetween (TypedColumnBase`1 from, TypedColumnBase`1 to)
+FilterBase IsGreaterOrEqualTo (TypedColumnBase`1 to)
+FilterBase IsLessOrEqualTo (TypedColumnBase`1 to)
+FilterBase IsGreaterThan (TypedColumnBase`1 to)
+FilterBase IsLessThan (TypedColumnBase`1 to)
+FilterBase IsEqualTo (dataType to)
+FilterBase IsDifferentFrom (dataType to)
+FilterBase IsDifferentFrom (TypedColumnBase`1 to)
+FilterBase IsBetween (Func`1 from, dataType to)
+FilterBase IsBetween (dataType from, Func`1 to)
+FilterBase IsBetween (dataType from, dataType to)
+FilterBase IsGreaterOrEqualTo (dataType to)
+FilterBase IsLessOrEqualTo (dataType to)
+FilterBase IsGreaterThan (dataType to)
+FilterBase IsLessThan (dataType to)
+FilterBase IsLessOrEqualTo (Func`1 to)
+IColumnStorageSrategy`1 Storage {get;set;}
+dataType Value {get;set;}
+dataType OriginalValue {get;}
+string Format {get;set;}
+bool AllowNull {get;set;}
+dataType DefaultValue {get;set;}
+bool SupportInvalidValuesInInputRange {get;set;}
+event ValueChangedHandler`1 ValueChanged
+==================================
+Firefly.Box.Data.Advanced.ValueChangedEventArgs`1[dataType]
+==================================
+bool ChangedByUser {get;}
+dataType PreviousValue {get;}
+==================================
+Firefly.Box.Data.Advanced.ValueChangedHandler`1[dataType]
+==================================
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorEventArgs
+==================================
+.ctor (Entity entity, DatabaseErrorType errorType, DatabaseErrorHandlingStrategy strategy, Exception exception, int retries, DateTime start)
+DateTime OperationTime {get;set;}
+int RetryCounter {get;set;}
+Exception Exception {get;}
+DatabaseErrorHandlingStrategy HandlingStrategy {get;set;}
+bool Handled {get;set;}
+DatabaseErrorType ErrorType {get;}
+Entity Entity {get;}
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorEventHandler
+==================================
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorException
+==================================
+.ctor (DatabaseErrorType errorType, DatabaseErrorHandlingStrategy defaultStrategy)
+.ctor (DatabaseErrorType errorType, Exception innerException)
+.ctor (DatabaseErrorType errorType, string message, Exception innerException, DatabaseErrorHandlingStrategy defaultStrategy)
+.ctor (DatabaseErrorType errorType, Exception innerException, DatabaseErrorHandlingStrategy defaultStrategy)
+.ctor (DatabaseErrorType errorType)
+DatabaseErrorType ErrorType {get;}
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorHandler
+==================================
+void BindEnabled (Func`1 condition)
+bool RunBeforeOtherHandlers ()
+void SendObjectColumnEventName (ColumnBase comColumn, Action`1 doThis)
+HandlerScope Scope {get;set;}
+event DatabaseErrorEventHandler Invokes
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorHandlingStrategy
+==================================
+int value__
+DatabaseErrorHandlingStrategy Ignore
+DatabaseErrorHandlingStrategy Default
+DatabaseErrorHandlingStrategy Retry
+DatabaseErrorHandlingStrategy RollbackAndRecover
+DatabaseErrorHandlingStrategy Rollback
+DatabaseErrorHandlingStrategy Throw
+DatabaseErrorHandlingStrategy AbortAllTasks
+DatabaseErrorHandlingStrategy AbortTask
+==================================
+Firefly.Box.Data.DataProvider.DatabaseErrorType
+==================================
+int value__
+DatabaseErrorType AllErrors
+DatabaseErrorType UnknownError
+DatabaseErrorType DuplicateIndex
+DatabaseErrorType LockedRow
+DatabaseErrorType DataChangeFailed
+DatabaseErrorType ConstraintFailed
+DatabaseErrorType RowDoesNotExist
+DatabaseErrorType RowWasChangedSinceLoaded
+DatabaseErrorType Deadlock
+DatabaseErrorType ReadOnlyEntityUpdate
+DatabaseErrorType TriggerFailed
+DatabaseErrorType NullInOnlyOnePartOfDateTimePair
+DatabaseErrorType FailedToInitializeEntity
+DatabaseErrorType InvalidSQLStatement
+DatabaseErrorType UpdatedRowWasChangedSinceLoaded
+DatabaseErrorType TransactionRolledBack
+==================================
+Firefly.Box.Data.DataProvider.DataSetDataProvider
+==================================
+IRowsReader TryGetRowsByView (Entity table, IEnumerable`1 columns, DataTable dataTable, IFilter filter, Sort sort, bool firstRowOnly)
+void Dispose ()
+.ctor (DataSet dataSet)
+.ctor ()
+DataSet DataSet {get;}
+bool IgnoreCase {get;set;}
+bool RequiresTransactionForLocking {get;}
+==================================
+Firefly.Box.Data.DataProvider.FilterItemBridgeToIValue
+==================================
+void SaveTo (IFilterItemSaver saver)
+bool IsAColumn ()
+.ctor (IValue value)
+==================================
+Firefly.Box.Data.DataProvider.IColumnStorageSrategy`1[T]
+==================================
+T LoadFrom (IValueLoader loader)
+void SaveTo (T value, IValueSaver saver)
+==================================
+Firefly.Box.Data.DataProvider.IEntityDataProvider
+==================================
+IRowsSource ProvideRowsSource (Entity entity)
+ITransaction BeginTransaction ()
+bool Contains (Entity entity)
+Int64 CountRows (Entity entity)
+void Drop (Entity entity)
+void Truncate (Entity entity)
+bool SupportsTransactions {get;}
+bool RequiresTransactionForLocking {get;}
+==================================
+Firefly.Box.Data.DataProvider.IFilter
+==================================
+void AddTo (IFilterBuilder builder)
+==================================
+Firefly.Box.Data.DataProvider.IFilterBuilder
+==================================
+void AddBetween (ColumnBase column, IFilterItem from, IFilterItem to)
+void AddEqualTo (ColumnBase column, IFilterItem item)
+void AddDifferentFrom (ColumnBase column, IFilterItem item)
+void AddStartsWith (ColumnBase column, IFilterItem item)
+void AddGreaterOrEqualTo (ColumnBase column, IFilterItem item)
+void AddLessOrEqualTo (ColumnBase column, IFilterItem item)
+void AddLessThan (ColumnBase column, IFilterItem item)
+void AddGreaterThan (ColumnBase column, IFilterItem item)
+void AddWhere (string filterText, IFilterItem[] formatItems)
+void AddOr (IFilter a, IFilter b)
+void AddTrueCondition ()
+void AddLessOrEqualWithWildcard (TextColumn column, Text value, IFilterItem filterItem)
+==================================
+Firefly.Box.Data.DataProvider.IFilterItem
+==================================
+void SaveTo (IFilterItemSaver saver)
+bool IsAColumn ()
+==================================
+Firefly.Box.Data.DataProvider.IFilterItemSaver
+==================================
+void SaveColumn (ColumnBase column)
+==================================
+Firefly.Box.Data.DataProvider.IJoin
+==================================
+Entity Entity {get;}
+IFilter Where {get;}
+bool IsOuterJoin {get;}
+==================================
+Firefly.Box.Data.DataProvider.IRow
+==================================
+void Delete (bool verifyRowHasNotChangedSinceLoaded)
+void Update (IEnumerable`1 columns, IEnumerable`1 values, bool verifyRowHasNotChangedSinceLoaded)
+void Lock ()
+void ReloadData ()
+bool IsEqualTo (IRow row)
+void Unlock ()
+==================================
+Firefly.Box.Data.DataProvider.IRowsProvider
+==================================
+IRowsReader FromStart ()
+IRowsReader From (IFilter filter, bool reverse)
+IRowsReader From (IRow row, bool reverse)
+IRowsReader FromEnd ()
+IRowsReader After (IRow row, bool reverse)
+IRowsReader Find (IFilter filter, bool reverse)
+==================================
+Firefly.Box.Data.DataProvider.IRowsReader
+==================================
+bool Read ()
+IRow GetRow (IRowStorage c)
+IRow GetJoinedRow (Entity e, IRowStorage c)
+==================================
+Firefly.Box.Data.DataProvider.IRowsReaderProviderBridgeToNormalReader
+==================================
+IRowsReader FromStart ()
+IRowsReader From (IFilter filter, bool reverse)
+IRowsReader From (IRow row, bool reverse)
+IRowsReader After (IRow row, bool reverse)
+IRowsReader Find (IFilter filter, bool reverse)
+IRowsReader FromEnd ()
+.ctor (Entity entity, IFilter filter, Sort sort, Func`3 provideRows, Func`3 provideValueForRow)
+==================================
+Firefly.Box.Data.DataProvider.IRowsSource
+==================================
+IRowsProvider CreateReader (IEnumerable`1 selectedColumns, IFilter where, Sort sort, IEnumerable`1 joins, bool disableCache)
+IRowsReader ExecuteReader (IEnumerable`1 selectedColumns, IFilter where, Sort sort, IEnumerable`1 joins, bool lockAllRows)
+IRowsReader ExecuteCommand (IEnumerable`1 selectedColumns, IFilter filter, Sort sort, bool firstRowOnly, bool shouldBeOnlyOneRowThatMatchesTheFilter, bool lockAllRows)
+IRow Insert (IEnumerable`1 columns, IEnumerable`1 values, IRowStorage storage, IEnumerable`1 selectedColumns)
+bool IsOrderBySupported (Sort sort)
+==================================
+Firefly.Box.Data.DataProvider.IRowStorage
+==================================
+IValue GetValue (ColumnBase column)
+void SetValue (ColumnBase column, IValueLoader value)
+==================================
+Firefly.Box.Data.DataProvider.ITransaction
+==================================
+void Commit ()
+void Rollback ()
+==================================
+Firefly.Box.Data.DataProvider.IValue
+==================================
+void SaveTo (IValueSaver saver)
+==================================
+Firefly.Box.Data.DataProvider.IValueLoader
+==================================
+bool IsNull ()
+Number GetNumber ()
+string GetString ()
+DateTime GetDateTime ()
+TimeSpan GetTimeSpan ()
+bool GetBoolean ()
+Byte[] GetByteArray ()
+==================================
+Firefly.Box.Data.DataProvider.IValueSaver
+==================================
+void SaveInt (int value)
+void SaveDecimal (Decimal value, Byte precision, Byte scale)
+void SaveString (string value, int length, bool fixedWidth)
+void SaveAnsiString (string value, int length, bool fixedWidth)
+void SaveNull ()
+void SaveDateTime (DateTime value)
+void SaveEmptyDateTime ()
+void SaveTimeSpan (TimeSpan value)
+void SaveBoolean (bool value)
+void SaveByteArray (Byte[] value)
+==================================
+Firefly.Box.Data.DataProvider.UnderConstruction.InMemoryDatabase
+==================================
+void Dispose ()
+IRowsSource ProvideRowsSource (Entity entity)
+ITransaction BeginTransaction ()
+bool Contains (Entity entity)
+Int64 CountRows (Entity entity)
+void Drop (Entity entity)
+void Truncate (Entity entity)
+.ctor ()
+bool RequiresTransactionForLocking {get;}
+bool SupportsTransactions {get;}
+==================================
+Firefly.Box.Data.Storage.DateTimeDateStorage
+==================================
+Date LoadFrom (IValueLoader loader)
+void SaveTo (Date value, IValueSaver saver)
+.ctor ()
+==================================
+Firefly.Box.Data.Storage.StringDateStorage
+==================================
+Date LoadFrom (IValueLoader loader)
+void SaveTo (Date value, IValueSaver saver)
+.ctor ()
+==================================
+Firefly.Box.Data.Storage.StringTextStorage
+==================================
+Text LoadFrom (IValueLoader loader)
+void SaveTo (Text value, IValueSaver saver)
+.ctor (TextColumn column)
+==================================
+Firefly.Box.Data.UnderConstruction.EntityBindingSource
+==================================
+void Load ()
+string GetListName (PropertyDescriptor[] listAccessors)
+PropertyDescriptorCollection GetItemProperties (PropertyDescriptor[] listAccessors)
+void AddAllColumns ()
+IEnumerator GetEnumerator ()
+int Add (object value)
+object AddNew ()
+bool Contains (object value)
+int IndexOf (object value)
+void Insert (int index, object value)
+void Remove (object value)
+void RemoveAt (int index)
+.ctor ()
+Entity From {get;set;}
+Sort OrderBy {get;set;}
+FilterCollection Where {get;}
+ColumnCollection Columns {get;}
+RelationCollection Relations {get;}
+int Count {get;}
+BindingSourceRow Item {get;set;}
+bool AllowInsert {get;set;}
+bool AllowUpdate {get;set;}
+bool AllowDelete {get;set;}
+ISite Site {get;set;}
+event Action`1 EnterRow
+event Action`1 LeaveRow
+event Action`1 SavingRow
+event ListChangedEventHandler ListChanged
+event EventHandler Disposed
+==================================
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+ColumnCollection
+==================================
+void Add (DateColumn t)
+void Add (BoolColumn t)
+void Add (TextColumn t)
+void Add (NumberColumn id)
+void Add (string name, Func`2 get)
+.ctor ()
+==================================
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+RelationCollection
+==================================
+void Add (Entity from, RelationType type, FilterBase filter)
+void AddRelationRowsTo (BindingSourceRow row, Entity[] e)
+void AddEntityTo (List`1 entities)
+.ctor ()
+==================================
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+BindingSourceRow
+==================================
+void BeginEdit ()
+void EndEdit ()
+void CancelEdit ()
+T Get (TypedColumnBase`1 column)
+void Set (TypedColumnBase`1 column, T value)
+void AddRelationRow (Entity entity, Action`2 provideRow)
+IValue GetIvalue (ColumnBase column)
+void Delete ()
+.ctor (EntityBindingSource parent, Row row, bool newRow)
+bool RowChanged {get;}
+==================================
+Firefly.Box.Data.UnderConstruction.GenericIterator`1[T]
+==================================
+T[] Select (Sort sort)
+T[] Select (FilterBase filter)
+T[] Select (FilterBase filter, Sort sort)
+IBatchRowCreator`1 GetBatchRowsCreator ()
+T CreateRow ()
+IEnumerable`1 SelectCommand ()
+IEnumerable`1 SelectCommand (Sort sort)
+IEnumerable`1 SelectCommand (FilterBase filter)
+IEnumerable`1 SelectCommand (FilterBase filter, Sort sort)
+ColumnType GetValue (TypedColumnBase`1 column, FilterBase filter)
+T GetRow (FilterBase filter)
+ColumnType GetValue (TypedColumnBase`1 column, FilterBase filter, Sort sort, Boolean& valueFound)
+T[] Select ()
+.ctor (Entity e, Func`1 factory, ColumnBase[] columns)
+Func`2 _getIFilter
+==================================
+Firefly.Box.Data.UnderConstruction.IBatchRowCreator`1[T]
+==================================
+T CreateRow ()
+==================================
+Firefly.Box.Data.UnderConstruction.IIteratorRow
+==================================
+void LoadRowFrom (IRowsReader row)
+T Get (TypedColumnBase`1 column)
+void YouAreANewRow (IEnumerable`1 columns, Func`5 insertCommand)
+==================================
+Firefly.Box.Data.UnderConstruction.Iterator
+==================================
+.ctor (Entity e, ColumnBase[] columns)
+==================================
+Firefly.Box.Data.UnderConstruction.Row
+==================================
+T Get (TypedColumnBase`1 column)
+T GetOriginal (TypedColumnBase`1 column)
+IValue GetValue (ColumnBase column)
+void Set (NumberColumn column, Number value)
+void Set (TextColumn column, Text value)
+void Set (TypedColumnBase`1 column, T value)
+void UpdateDatabase ()
+void CancelChanges ()
+void Delete ()
+void Lock ()
+void Unlock ()
+.ctor ()
+bool WasChanged {get;}
+==================================
+Firefly.Box.Flow.CachedTask`1[taskClass]
+==================================
+.ctor (Func`1 createInstance, Func`2 getTask)
+.ctor (Func`1 createInstance, Func`2 getTask)
+.ctor (Func`1 createInstance, Func`2 getTask)
+.ctor (Func`1 createInstance, Func`2 getTask, Func`1 getTaskClass)
+taskClass Instance {get;}
+bool ShareInstanceWithOtherCachedTasksOfTheSameType {get;set;}
+==================================
+Firefly.Box.Flow.Direction
+==================================
+int value__
+Direction Forward
+Direction Backward
+Direction Any
+==================================
+Firefly.Box.Flow.FlowMode
+==================================
+int value__
+FlowMode Tab
+FlowMode Skip
+FlowMode TabOrSkip
+FlowMode ExpandBefore
+FlowMode ExpandAfter
+==================================
+Firefly.Box.Flow.IFlowVisitor
+==================================
+void TabForward ()
+void TabBackward ()
+void SkipForward ()
+void SkipBackward ()
+void Select ()
+void Cancel ()
+void None ()
+==================================
+Firefly.Box.Flow.NoColumnToFocusException
+==================================
+.ctor ()
+==================================
+Firefly.Box.Flow.UserFlow
+==================================
+void StartBlock (Func`1 condition, FlowMode flowMode, Direction direction)
+void StartBlock (Func`1 condition, FlowMode flowMode)
+void StartBlock (Func`1 condition, Direction direction)
+void StartBlock (Func`1 condition)
+void StartBlock (FlowMode flowMode, Direction direction)
+void StartBlock (Direction direction)
+void StartBlock (FlowMode flowMode)
+void StartBlock ()
+void StartBlockElse (Func`1 condition)
+void EndBlock ()
+void Add (Action action)
+void Add (Action action, Func`1 condition, FlowMode flowMode, Direction direction)
+void Add (Action action, Func`1 condition)
+void Add (Action action, Func`1 condition, FlowMode flowMode)
+void Add (Action action, Func`1 condition, Direction direction)
+void Add (Action action, FlowMode flowMode, Direction direction)
+void Add (Action action, Direction direction)
+void Add (Action action, FlowMode flowMode)
+void StartBlockElse ()
+void Add (CachedTask`1 cachedTask, Action runTask, Func`1 condition, FlowMode flowMode, Direction direction)
+void Add (CachedTask`1 cachedTask, Action runTask, Func`1 condition, FlowMode flowMode)
+void Add (CachedTask`1 cachedTask, Action runTask, Func`1 condition, Direction direction)
+void Add (CachedTask`1 cachedTask, Action runTask, Func`1 condition)
+void Add (CachedTask`1 cachedTask, Action runTask, FlowMode flowMode, Direction direction)
+void Add (CachedTask`1 cachedTask, Action runTask, Direction direction)
+void Add (CachedTask`1 cachedTask, Action runTask, FlowMode flowMode)
+void Add (Control control)
+void Add (SubForm subForm)
+void Add (CachedTask`1 cachedTask, Action runTask)
+void AddMandatoryColumns (Action doit)
+void RunExpandEventOfParkedColumnEvenIfRaisedByOtherControls (Action runExpandEvent)
+bool SuppressSavingRowInExitAsSoonAsPossibleBeforeFirstControlFocused ()
+==================================
+Firefly.Box.Flow.UserFlowDisabledException
+==================================
+.ctor ()
+==================================
+Firefly.Box.Interop.ActiveXColumn`1[activeXType]
+==================================
+void ResetToDefaultValue ()
+void Dispose ()
+.ctor (string caption)
+.ctor ()
+activeXType Value {get;set;}
+State OcxState {get;set;}
+==================================
+Firefly.Box.Interop.ComColumn`1[dataType]
+==================================
+void Dispose ()
+void SetValueWithoutEventHandling (dataType value)
+.ctor (string caption)
+.ctor ()
+Type InstanceType {get;set;}
+bool CreateInstance {get;set;}
+==================================
+Firefly.Box.Interop.UI.ActiveX
+==================================
+.ctor ()
+ActiveXData Data {get;set;}
+State OcxState {get;set;}
+==================================
+Firefly.Box.Interop.UI.ActiveXData
+==================================
+.ctor (Action`1 do, ColumnBase column)
+==================================
+Firefly.Box.Printing.EndPageDelegate
+==================================
+==================================
+Firefly.Box.Printing.PrinterWriter
+==================================
+void Dispose ()
+void NewPage ()
+void EndCurrentPage ()
+void Open ()
+void ShowPrintDialog (PrintDocument document)
+void AboutToPrint (Double sectionHeight, Action newPageStartedDueToLackOfSpace)
+.ctor ()
+string FileName {get;set;}
+bool CancelPrinting {get;set;}
+bool NewPageOnNextWrite {get;set;}
+string Name {get;set;}
+ReportSection PageHeader {get;set;}
+ReportSection PageFooter {get;set;}
+Double HeightUntilEndOfPage {get;}
+Double HeightUntillEndOfPage {get;}
+Double HeightFromStartOfPage {get;}
+bool AutoNewPage {get;set;}
+string PrinterName {get;set;}
+PaperKind PaperKind {get;set;}
+int Copies {get;set;}
+bool PrintDialog {get;set;}
+bool PrintPreview {get;set;}
+bool Landscape {get;set;}
+bool PageEnded {get;}
+int Page {get;}
+int PageHeight {get;}
+PrinterSettings DefaultPrinterSettings {get;set;}
+PageSettings DefaultPageSettings {get;set;}
+string DefaultPrinterName {get;set;}
+event Action StartPage
+event Action BeforeStartPage
+event EndPageDelegate EndPage
+==================================
+Firefly.Box.Printing.ReportLayout
+==================================
+.ctor ()
+Padding Padding {get;}
+Size Size {get;set;}
+int Width {get;set;}
+==================================
+Firefly.Box.Printing.ReportLayout+ReportFormDesigner
+==================================
+void BuildDesigner (IDesignerBuilder`1 builder)
+void AddSectionAfter (ReportSection section)
+bool IsToolSupported (ToolboxItem tool)
+.ctor ()
+==================================
+Firefly.Box.Printing.ReportSection
+==================================
+Type GetControlTypeForWizard (ColumnBase column)
+void AfterWizardAddedControl (Label label, InputControlBase control, ColumnBase column)
+bool ShouldSerializeTabIndex ()
+void WriteTo (PrinterWriter writer)
+.ctor ()
+DockStyle Dock {get;set;}
+bool AllowExpandableControls {get;set;}
+bool SplitForPageBreak {get;set;}
+bool AutoZOrder {get;set;}
+int TabIndex {get;set;}
+Point Location {get;set;}
+Size Size {get;set;}
+int Height {get;set;}
+FontScheme FontScheme {get;set;}
+ColorScheme ColorScheme {get;set;}
+Font Font {get;set;}
+Color ForeColor {get;set;}
+event BindingEventHandler`1 BindColorScheme
+event Action Print
+event Action BindProperties
+==================================
+Firefly.Box.Printing.ReportSection+ReportSectionDesigner
+==================================
+object GetService (Type type)
+void BuildDesigner (IDesignerBuilder`1 builder)
+void InitializeNewComponent (IDictionary defaultValues)
+Type GetControlTypeForWizard (ColumnBase col)
+void AfterWizardAddedControl (Label l, InputControlBase tb, ColumnBase col)
+.ctor ()
+Control Instance {get;}
+bool RightToLeftLayout {get;}
+Type DefaultLabelType {get;}
+Type DefaultTextBoxType {get;}
+SelectionRules SelectionRules {get;}
+==================================
+Firefly.Box.Printing.Advanced.IBrush
+==================================
+void FillPolygon (Point[] points)
+void FillRectangle (Rectangle area)
+==================================
+Firefly.Box.Printing.Advanced.IPageContent
+==================================
+void PrintContent (IPageDrawer drawer, IPrintingUnitConvertor converter)
+==================================
+Firefly.Box.Printing.Advanced.IPageDrawer
+==================================
+IPen CreatePen (Color color, int penWidth, DashStyle dashStyle)
+void DrawString (string text, Font font, Color foreGround, Rectangle area, StringDrawingProperties stringDrawingProperties)
+void DrawImage (Image image, Rectangle sourceRectangle, Rectangle targetRectangle)
+IBrush CreateBrush (Color color)
+void DrawRTFString (string rtf, Rectangle rectangle, Font font, Color color, Color backColor, bool rightToLeft, HorizontalAlignment alignment, bool useVersion41)
+int GetAverageCharWidth (Font font)
+==================================
+Firefly.Box.Printing.Advanced.IPen
+==================================
+void DrawLines (PointF[] pointS)
+void DrawRectangle (Rectangle rectangle)
+void DrawEllipse (Rectangle area)
+void DrawAndFillEllipse (Rectangle area, Color fillColor)
+void DrawAndFillRectangleWithCurveEdges (Rectangle area, Point[] points, Color fillColor)
+void DrawArc (Rectangle area, int startAngle, int sweepAngle)
+void DrawRoundRectangle (Rectangle area)
+void DrawAndFillRoundRectangle (Rectangle area, Color fillColor)
+==================================
+Firefly.Box.Printing.Advanced.IPrintingUnitConvertor
+==================================
+int ScaleHorizontal (Single val)
+int ScaleVertical (Single val)
+Rectangle ScaleForFill (RectangleF rect)
+Rectangle ScaleForString (RectangleF rect)
+Single ScaleFontSize (Single val)
+==================================
+Firefly.Box.Printing.Advanced.IPrintJob
+==================================
+void CreatePage (IPageContent printContent, bool lastPage)
+Size MeasureString (string text, Font font, int width, StringDrawingProperties stringDrawingProperties)
+int MeasureStringAndReturnNumberOfCharsThatFit (string text, Font font, int width, int height, StringDrawingProperties stringDrawingProperties)
+Size MeasureRTFString (string rtf, Font font, int width, bool rightToLeft, bool useVersion41)
+int PageHeight {get;}
+==================================
+Firefly.Box.Printing.Advanced.PageDrawerClass
+==================================
+void Dispose ()
+IPen CreatePen (Color color, int penWidth, DashStyle dashStyle)
+void DrawString (string text, Font font, Color foreGround, Rectangle area, StringDrawingProperties stringDrawingProperties)
+Size MeasureString (string text, Graphics graphics, Font font, int width, StringDrawingProperties stringDrawingProperties)
+void DrawImage (Image image, Rectangle sourceRectangle, Rectangle targetRectangle)
+IBrush CreateBrush (Color color)
+void DrawRTFString (string rtf, Rectangle rectangle, Font font, Color color, Color backColor, bool rightToLeft, HorizontalAlignment alignment, bool useVersion41)
+int GetAverageCharWidth (Font font)
+Size MeasureRTFString (string rtf, Graphics graphics, Font font, int width, bool rightToLeft, bool useVersion41)
+.ctor (Graphics g)
+bool FlatLineCaps
+==================================
+Firefly.Box.Printing.Advanced.StringDrawingProperties
+==================================
+bool Equals (object obj)
+int GetHashCode ()
+void UseMeasuringStringFormat (Action`1 use)
+TextFormatFlags GetTextFormatFlags ()
+.ctor (ContentAlignment alignment, bool right2Left, bool rigthToLeftLayout, bool multiline, int fontAngle, bool showMnemonic, bool hideMnemonic, bool useEndEllipsis, bool noWrap)
+int Angle {get;}
+ContentAlignment Alignment {get;}
+bool Multiline {get;}
+bool RightToLeft {get;}
+==================================
+Firefly.Box.Testing.BulkTester
+==================================
+void Test (string input, string expectedResult)
+void Run (string description, Action test)
+void Run (Action test)
+void Dispose ()
+.ctor ()
+.ctor (Action`2 test)
+==================================
+Firefly.Box.Testing.Should
+==================================
+void ShouldBe (T value, T expectedValue)
+void ShouldContain (string text, string value)
+void ShouldBeArray (IEnumerable value, IEnumerable expected)
+void ShouldBe (string value, Text expectedValue)
+void ShouldBe (StringBuilder value, string expectedValue)
+void ShouldBe (T value, T expectedValue, string message)
+void ShouldBe (TypedColumnBase`1 column, T value)
+void ShouldBe (TypedColumnBase`1 column, bool value)
+void ShouldBe (TypedColumnBase`1 column, int value)
+void ShouldBe (TypedColumnBase`1 column, Decimal value)
+void ShouldBe (TypedColumnBase`1 column, Double value)
+void ShouldBe (TypedColumnBase`1 column, string value)
+void ShouldBe (TypedColumnBase`1 column, string value, string message)
+void ShouldBe (TypedColumnBase`1 column, Text value)
+void ShouldBe (TypedColumnBase`1 column, Text value, string message)
+void ShouldBe (Text value, string expectedValue)
+void ShouldBe (TypedColumnBase`1 column, Int64 value)
+void ShouldBe (Number value, int expectedValue)
+void ShouldBe (int value, Number expectedValue)
+void ShouldBe (Number value, int expectedValue, string message)
+void ShouldBe (Number value, Double expectedValue)
+void ShouldBe (Number value, Decimal expectedValue)
+void ShouldBe (Number value, Int64 expectedValue)
+void ShouldBe (Bool value, bool expectedValue)
+void ShouldBe (Bool value, bool expectedValue, string message)
+Size __sizeForMeasureStringForTesting
+==================================
+Firefly.Box.Testing.TempVal
+==================================
+IDisposable Create (Expression`1 exp, T value, object instance)
+void Dispose ()
+==================================
+Firefly.Box.UI.AdvancedAnchor
+==================================
+bool Equals (object obj)
+AdvancedAnchor Clone ()
+.ctor (int leftPercentage, int rightPercentage, int topPercentage, int bottomPercentage)
+.ctor (int leftPercentage, int rightPercentage, int topPercentage, int bottomPercentage, bool enabled)
+int LeftPercentage {get;set;}
+int RightPercentage {get;set;}
+int TopPercentage {get;set;}
+int BottomPercentage {get;set;}
+bool Enabled {get;set;}
+==================================
+Firefly.Box.UI.BoolDataControlBinding
+==================================
+.ctor (Control c)
+BoolControlData Data {get;set;}
+==================================
+Firefly.Box.UI.Button
+==================================
+void ResizeToFit (string text)
+void NotifyDefault (bool value)
+void PerformClick ()
+.ctor ()
+bool RaiseChangeOnClick {get;set;}
+bool SuppressExpandCommandInMultiSelect {get;set;}
+bool ClickEventRegistrationErasesPreviouslyRegisteredClickHandlers {get;set;}
+ButtonData Data {get;set;}
+string Format {get;set;}
+Padding TextPadding {get;set;}
+bool OpaqueBackgroundInVisualStyle {get;set;}
+string ImageLocation {get;set;}
+ButtonStyle Style {get;set;}
+ImageButtonImageStructure ImageButtonImageStructure {get;set;}
+DialogResult DialogResult {get;set;}
+Color HyperLinkForeColor {get;set;}
+Color HyperLinkBackColor {get;set;}
+Color HyperLinkMouseEnterForeColor {get;set;}
+Color HyperLinkMouseEnterBackColor {get;set;}
+Color HyperLinkPressedForeColor {get;set;}
+Color HyperLinkPressedBackColor {get;set;}
+bool ParkOnClick {get;set;}
+bool ActivateFormOnClick {get;set;}
+bool SuppressFocusedControlInputValidation {get;set;}
+ColorScheme HyperLinkMouseEnterColorScheme {get;set;}
+ColorScheme HyperLinkPressedColorScheme {get;set;}
+ColorScheme HyperLinkColorScheme {get;set;}
+bool RaiseClickBeforeFocusChange {get;set;}
+bool AllowFocusWithoutBoundColumn {get;set;}
+bool HyperLinkUnderline {get;set;}
+bool HyperLinkAllowClickOnTextOnly {get;set;}
+event ButtonClickEventHandler Click
+event BindingEventHandler`1 BindFormat
+event BindingEventHandler`1 BindParkOnClick
+event BindingEventHandler`1 BindHyperLinkPressedColorScheme
+event BindingEventHandler`1 BindHyperLinkColorScheme
+event BindingEventHandler`1 BindHyperLinkMouseEnterColorScheme
+==================================
+Firefly.Box.UI.ButtonState
+==================================
+int value__
+ButtonState Normal
+ButtonState FormsDefaultButton
+ButtonState Focused
+ButtonState Hovered
+ButtonState Clicked
+ButtonState Disabled
+==================================
+Firefly.Box.UI.ButtonStyle
+==================================
+int value__
+ButtonStyle Normal
+ButtonStyle Image
+ButtonStyle ImageAndText
+ButtonStyle TextWithImage
+ButtonStyle HyperLink
+==================================
+Firefly.Box.UI.CheckBox
+==================================
+void UserClicked ()
+.ctor ()
+bool Checked {get;}
+CheckState CheckState {get;}
+string ImageLocation {get;set;}
+bool CheckBoxPadding {get;set;}
+bool ExtraTextSpacingInVisualStyle {get;set;}
+bool WidthByFontWhenRightAligned {get;set;}
+ContentAlignment CheckAlign {get;set;}
+CheckBoxData Data {get;set;}
+bool ColumnChangeWhileFocusedForcesRowChange {get;set;}
+bool ThreeState {get;set;}
+bool DisplayNullAsFalseWhenThreeStateIsFalse {get;set;}
+int MaxCheckBoxWidth {get;set;}
+bool UseColumnInputRangeWhenEmptyText {get;set;}
+bool ForceBlackCheckmarkOnFlatStyles {get;set;}
+bool DrawDisabledCheckboxAsNormal {get;set;}
+CheckBoxAppearance Appearance {get;set;}
+event BindingEventHandler`1 BindImageLocation
+event BindingEventHandler`1 BindThreeState
+==================================
+Firefly.Box.UI.CheckBoxAppearance
+==================================
+int value__
+CheckBoxAppearance Normal
+CheckBoxAppearance Button
+==================================
+Firefly.Box.UI.ColorScheme
+==================================
+void Dispose ()
+.ctor (Color foreColor, Color backColor)
+.ctor ()
+.ctor (IContainer container)
+Color ForeColor {get;set;}
+Color BackColor {get;set;}
+bool TransparentBackground {get;set;}
+ISite Site {get;set;}
+event EventHandler Disposed
+==================================
+Firefly.Box.UI.ComboBox
+==================================
+void CloseDropDownforTESTING ()
+.ctor ()
+bool AutoCompleteAPLHA {get;set;}
+int SelectedIndex {get;set;}
+DrawMode DrawMode {get;set;}
+int PreferredHeight {get;}
+bool ForceRightAlignedDropDownButton {get;set;}
+int Lines {get;set;}
+string Text {get;set;}
+bool HideSelectionBoxWhileInactiveOnGrid {get;set;}
+bool ForceBoxVisibleWhileDroppedDown {get;set;}
+event BindingEventHandler`1 BindLines
+==================================
+Firefly.Box.UI.ControlBinding
+==================================
+bool Equals (object obj)
+int GetHashCode ()
+.ctor (ControlBase control)
+.ctor (ControlBase control, int context)
+ControlBase Control {get;set;}
+int Context {get;set;}
+==================================
+Firefly.Box.UI.ControlBorderStyle
+==================================
+int value__
+ControlBorderStyle None
+ControlBorderStyle Thin
+ControlBorderStyle Thick
+==================================
+Firefly.Box.UI.ControlForSpecialAnchorManager
+==================================
+void SetBounds (int left, int top, int width, int height, int clippedWidth)
+void SetAnchor (AnchorStyles anchorStyles)
+Rectangle GetCurrentBounds ()
+Control Parent {get;}
+==================================
+Firefly.Box.UI.ControlStyle
+==================================
+int value__
+ControlStyle Standard
+ControlStyle Flat
+ControlStyle Sunken
+ControlStyle Raised
+==================================
+Firefly.Box.UI.DataControlBinding`1[T]
+==================================
+void ValueChanged ()
+.ctor (Control c)
+ControlExtender Extender {get;set;}
+TypedControlData`1 Data {get;set;}
+event Func`1 GetValue
+event Action`1 SetValue
+==================================
+Firefly.Box.UI.DateDataControlBinding
+==================================
+.ctor (Control c)
+DateControlData Data {get;set;}
+==================================
+Firefly.Box.UI.DummyGridHotSpot
+==================================
+string GetToolTipText ()
+ControlBase GetControlBase ()
+bool ProcessMnemonic (Char c, Action`1 gotoRowAndDo)
+.ctor ()
+bool Enabled {get;}
+bool IgnoreMouseActivation {get;}
+==================================
+Firefly.Box.UI.FontScheme
+==================================
+void Dispose ()
+.ctor ()
+Font Font {get;set;}
+int TextAngle {get;set;}
+ISite Site {get;set;}
+event EventHandler Disposed
+==================================
+Firefly.Box.UI.Form
+==================================
+void EndEditingDueToUndo (Action andDo)
+void AddCustomBind (Func`1 evalutateValue, Action`1 setPropertiesAcordingToValues)
+void RemoveAllLocationAndSizeBindings ()
+void TryFocus (Action runAfterFocused)
+void TryFocusControl (Control control)
+object GetContext ()
+void RunInLogicContext (Action whatToRun)
+void RunInActiveLogicContext (Action whatToRun)
+void ForEachControlInZOrder (Action`1 doThis)
+void SetAsSameLevelForm ()
+void ReturnFocusToActiveForm ()
+void BlockUIChangesWhile (Action runningThis)
+void PaintImmediate ()
+void EndEditingDueToChangingFocus (ControlBase controlWhichMayRequireFocus, Action andDo)
+void SendKeys (Keys keys, Action sendToContainer)
+void CloseSemiModal (Action close, bool closingAll)
+void SetParentControl (Control parent)
+void OnBeforeClosing ()
+void ForEachControlInTabOrder (Action`1 doThis)
+Type GetControlTypeForWizard (ColumnBase column)
+void AfterWizardAddedControl (Label label, InputControlBase control, ColumnBase column)
+void CompleteUIChanges ()
+void EvaluateFormCreationBindings ()
+.ctor ()
+bool ReevaluateControlExpressionsOnRelevantValueChangeOnly {get;set;}
+bool ReevaluateBoundPropertiesWhenEmpty {get;set;}
+bool AutoScroll {get;set;}
+bool AccessibilityEnabled {get;set;}
+bool StealKeyboardFocusFromForeignWindows {get;set;}
+Size MinimumTrackSize {get;set;}
+bool IgnoreBoundClientSizeInCenteredStartPosition {get;set;}
+RightToLeft RightToLeft {get;set;}
+string BackgroundImageLocation {get;set;}
+ImageLayout BackgroundImageLayout {get;set;}
+string Text {get;set;}
+ControlBorderStyle Border {get;set;}
+FormBorderStyle FormBorderStyle {get;set;}
+bool TitleBar {get;set;}
+bool SystemMenu {get;set;}
+bool MinimizeBox {get;set;}
+bool MaximizeBox {get;set;}
+bool FloatingWindow {get;set;}
+bool Modal {get;set;}
+bool ForceTopLevel {get;set;}
+bool ToolWindow {get;set;}
+bool FitToMDI {get;set;}
+bool OnLoadSendToBack {get;set;}
+Size ClientSize {get;set;}
+bool ControlBox {get;set;}
+WindowStartPosition StartPosition {get;set;}
+bool DisableMDIChildZOrdering {get;set;}
+bool UpdateOnShow {get;set;}
+Control FocusedControl {get;}
+InputControlBase LastFocusedControl {get;}
+bool RestoreMaximizedMdiChildOnClosing {get;set;}
+FontScheme FontScheme {get;set;}
+ColorScheme ColorScheme {get;set;}
+Font Font {get;set;}
+Color ForeColor {get;set;}
+bool ChildWindow {get;set;}
+AdvancedAnchor AdvancedAnchor {get;set;}
+bool MouseWheelScrollsSingleRow {get;set;}
+bool MouseWheelScrollsRowsOnlyIfFormContainsGrid {get;set;}
+bool PaintChildControls {get;set;}
+GradientStyle BackGradientStyle {get;set;}
+ColorScheme BackGradientColorScheme {get;set;}
+Color BackGradientColor1 {get;set;}
+Color BackGradientColor2 {get;set;}
+bool BringTopLevelToFrontOnActivation {get;set;}
+bool UseClickCommand {get;set;}
+Control LastClickedControl {get;set;}
+Form LastClickedForm {get;}
+Point LastClickedLocationInControl {get;}
+Point LastClickedLocationInForm {get;}
+bool AutoZOrder {get;set;}
+TabOrderMode TabOrderMode {get;set;}
+DockStyle SplittedChildDockStyle {get;set;}
+Single SplitterPosition {get;set;}
+int SplitterAdvancedAnchor {get;set;}
+ControlStyle SplitterStyle {get;set;}
+bool SplittedChild {get;set;}
+bool SplittedChildOnlyIfParentFormHasSplitter {get;set;}
+bool AllowRightMouseButtonActivation {get;set;}
+bool AllowTransparentBackColor {get;set;}
+Form ContainerForm {get;set;}
+bool SetFocusOnMouseClickWhileSubFormIsRunning {get;set;}
+event Action AdvancedAnchorLayoutInitialized
+event EventHandler TextChanged
+event Action LoadingBindingsApplied
+event BindingEventHandler`1 BindBackgroundImageLocation
+event BindingEventHandler`1 BindText
+event BindingEventHandler`1 BindFitToMDI
+event BindingEventHandler`1 BindSplittedChild
+event BindingEventHandler`1 BindModal
+event BindingEventHandler`1 BindContextMenuStrip
+event BindingEventHandler`1 BindAcceptButton
+event BindingEventHandler`1 BindChildWindow
+event BindingEventHandler`1 BindAllowDrop
+event BindingEventHandler`1 BindFloatingWindow
+event BindingEventHandler`1 BindForceTopLevel
+event BindingEventHandler`1 BindClientWidth
+event BindingEventHandler`1 BindLeft
+event BindingEventHandler`1 BindTop
+event BindingEventHandler`1 BindClientHeight
+event BindingEventHandler`1 BindMinimumHeight
+event BindingEventHandler`1 BindMinimumWidth
+event BindingEventHandler`1 BindSplitterPosition
+event BindingEventHandler`1 BindOnLoadSendToBack
+event BindingEventHandler`1 BindTitleBar
+event BindingEventHandler`1 BindColorScheme
+event BindingEventHandler`1 BindBackGradientColorScheme
+event BindingEventHandler`1 BindFontScheme
+event Action UserInput
+==================================
+Firefly.Box.UI.Form+IFormDesignerHelper
+==================================
+object GetService (Type type)
+void AddDesignerCommand (string name, Action what)
+==================================
+Firefly.Box.UI.Form+FormDesigner
+==================================
+void BuildDesigner (IDesignerBuilder`1 builder)
+object GetService (Type type)
+Type GetControlTypeForWizard (ColumnBase col)
+void AfterWizardAddedControl (Label l, InputControlBase tb, ColumnBase col)
+.ctor ()
+Control Instance {get;}
+bool RightToLeftLayout {get;}
+Type DefaultLabelType {get;}
+Type DefaultTextBoxType {get;}
+==================================
+Firefly.Box.UI.Form+RECT
+==================================
+.ctor (int left, int top, int right, int bottom)
+int left
+int top
+int right
+int bottom
+==================================
+Firefly.Box.UI.Grid
+==================================
+int GetIndexOfLastRowOfData ()
+void RaiseForEachSelectedRow (Command command, Object[] args)
+void RaiseForEachSelectedRow (Keys key)
+void ResizeToFitContent (int numOfRows)
+void ResizeToFitContent ()
+void AbortMultiSelectIteration ()
+void ClearMultiSelect ()
+void RestartGridPrinting ()
+void ReadSelectedRows (Action runForEachRow)
+void ForEachControlInZOrder (Action`1 doThis)
+void TryActivatingRowByIndex (int rowIndex)
+Size GetPreferredSize (Size proposedSize)
+.ctor ()
+bool AllowDrop {get;set;}
+bool DimActiveRowIfNotFocused {get;set;}
+ControlBorderStyle Border {get;set;}
+bool FixedSize {get;set;}
+bool HeaderOnEveryPage {get;set;}
+int RowHeight {get;set;}
+int HeaderHeight {get;set;}
+bool RowSeparators {get;set;}
+bool ExtendLastColumnRowSeperators {get;set;}
+bool ColumnSeparators {get;set;}
+bool DoubleColumnSeparatorInFlatStyle {get;set;}
+bool LastColumnHeaderSeparator {get;set;}
+bool LastColumnSeparator {get;set;}
+bool Scrollbar {get;set;}
+bool PaintActiveRowBackColorOverGridLines {get;set;}
+bool AllowUserToResizeColumns {get;set;}
+bool AllowUserToReorderColumns {get;set;}
+bool DrawPartialRow {get;set;}
+bool DrawPartialRowContent {get;set;}
+bool DrawPartialRowBehindScrollBar {get;set;}
+GridActiveRowStyle ActiveRowStyle {get;set;}
+GridMultiSelectRowStyle MultiSelectRowStyle {get;set;}
+Color ActiveRowForeColor {get;set;}
+Color ActiveRowBackColor {get;set;}
+ColorScheme ActiveRowColorScheme {get;set;}
+Color AlternatingBackColor {get;set;}
+bool UseVisualStyles {get;set;}
+int ActiveRowIndex {get;}
+GridRowColorStyle RowColorStyle {get;set;}
+bool AllowMultiSelect {get;set;}
+bool WidthByColumns {get;set;}
+int MultiSelectRowsCount {get;}
+int MultiSelectIterationIndex {get;}
+GridStartOnRowPosition StartOnRowPosition {get;set;}
+int RowsCount {get;}
+bool AutoResizeColumnsOnBindWidthWithBindHeight {get;set;}
+bool IgnoreAdvancedAnchorWidthWhenNoVisibleAutoResizeColumns {get;set;}
+bool HorizontalScrollbar {get;set;}
+bool StandardPaging {get;set;}
+bool BringControlsBoundToColumnsToFront {get;set;}
+bool SelectRowOnCtrlClick {get;set;}
+bool FixedFocusedTextboxForeColorInAlternatingRowColorStyle {get;set;}
+Color ColumnHeadersBackColor {get;set;}
+Color ColumnHeadersForeColor {get;set;}
+ColorScheme ColumnHeadersColorScheme {get;set;}
+Color SeparatorsBackColor {get;set;}
+Color SeparatorsForeColor {get;set;}
+ColorScheme SeparatorsColorScheme {get;set;}
+bool IgnoreClickOnEmptyRows {get;set;}
+bool AutoResizeControlsToFitInsideColumns {get;set;}
+bool UseUpDownArrowKeysForControlNavigationIfThereIsOnlyOneVisibleRow {get;set;}
+bool AutoResizeColumnsToFillWidth {get;set;}
+bool ArrangeControlsZOrderIgnoringColumns {get;set;}
+event BindingEventHandler`1 BindActiveRowColorScheme
+event BindingEventHandler`1 BindActiveRowForeColor
+event BindingEventHandler`1 BindActiveRowBackColor
+event BindingEventHandler`1 BindRowSeparators
+event BindingEventHandler`1 BindColumnSeparators
+event BindingEventHandler`1 BindScrollbar
+event BindingEventHandler`1 BindWidthByColumns
+event BindingEventHandler`1 BindColumnHeadersColorScheme
+event BindingEventHandler`1 BindSeparatorsColorScheme
+==================================
+Firefly.Box.UI.Grid+IGridPainterUnderConstructionInterfaceWILLCHANGE
+==================================
+Image DrawColumnTitle (Rectangle columnRect, bool showColumnSeperator, bool mouseOver, bool mousePressed)
+==================================
+Firefly.Box.UI.GridActiveRowStyle
+==================================
+int value__
+GridActiveRowStyle None
+GridActiveRowStyle Border
+GridActiveRowStyle RowBackColor
+GridActiveRowStyle RowAndControlsColor
+GridActiveRowStyle RowAndControlsBackColor
+==================================
+Firefly.Box.UI.GridColumn
+==================================
+void ResizeToFitContent ()
+bool HandlesMouseFocusing (Point location)
+.ctor ()
+bool RowSeparator {get;set;}
+bool ColumnSeparator {get;set;}
+ContentAlignment Alignment {get;set;}
+bool Multiline {get;set;}
+bool AllowSort {get;set;}
+bool ParkOnFirstRowOnSort {get;set;}
+bool AutoResize {get;set;}
+FontScheme FontScheme {get;set;}
+Font Font {get;set;}
+Sort CustomSort {get;set;}
+string Text {get;set;}
+int TextAngle {get;set;}
+bool AbsoluteBindWidth {get;set;}
+DockStyle Dock {get;set;}
+Color BorderColor {get;set;}
+GridColumnHeaderButton HeaderButton {get;}
+bool UseTextEndEllipsis {get;set;}
+bool DrawDisabledWhiteContour {get;set;}
+bool AllowTransparentBackColor {get;set;}
+Point Location {get;set;}
+Size Size {get;set;}
+int Width {get;set;}
+bool SelectRowOnClick {get;set;}
+event BindingEventHandler`1 BindAllowSort
+event BindingEventHandler`1 BindAutoResize
+event BindingEventHandler`1 BindSelectRowOnClick
+event BindingEventHandler`1 BindFontScheme
+event BindingEventHandler`1 BindText
+event BindingEventHandler`1 BindColumnSeparator
+event BindingEventHandler`1 BindRowSeparator
+event EventHandler ResizedByUser
+==================================
+Firefly.Box.UI.GridColumnHeaderButton
+==================================
+bool Enabled {get;set;}
+Rectangle Bounds {get;}
+bool Pinned {get;set;}
+Size PreferredSize {get;set;}
+Color BackColor {get;set;}
+Color HotTrackBackColor {get;set;}
+Color HotTrackForeColor {get;set;}
+Color ForeColor {get;set;}
+bool HideSortStateIndicator {get;set;}
+Color HotTrackBorderColor {get;set;}
+Color BorderColor {get;set;}
+bool SeperatorInsteadOfBorder {get;set;}
+event EventHandler Click
+==================================
+Firefly.Box.UI.GridMultiSelectRowStyle
+==================================
+int value__
+GridMultiSelectRowStyle InvertedColors
+GridMultiSelectRowStyle ActiveRowColors
+==================================
+Firefly.Box.UI.GridRowColorStyle
+==================================
+int value__
+GridRowColorStyle ByColumnAndControls
+GridRowColorStyle BackColorByGridAndControls
+GridRowColorStyle AlternatingRowBackColor
+GridRowColorStyle AlternatingRowBackColorAndControls
+==================================
+Firefly.Box.UI.GridStartOnRowPosition
+==================================
+int value__
+GridStartOnRowPosition TopRow
+GridStartOnRowPosition MiddleRow
+GridStartOnRowPosition MiddleRowNeverBelow
+==================================
+Firefly.Box.UI.GroupBox
+==================================
+.ctor ()
+int LineWidth {get;set;}
+DashStyle LineDashStyle {get;set;}
+bool ContainerForAutoTabOrder {get;set;}
+bool ForceTransparentBackgroundOnStandardStyle {get;set;}
+bool TopMarginWhenTextIsEmpty {get;set;}
+bool UseVisualStyles {get;set;}
+bool IsPseudoContainer {get;set;}
+==================================
+Firefly.Box.UI.IDataBinder
+==================================
+void Bind (DataControlBinding`1 control)
+==================================
+Firefly.Box.UI.IDataBoundControl
+==================================
+void DoBinding (IDataBinder binder)
+==================================
+Firefly.Box.UI.ImageButtonImageStructure
+==================================
+int value__
+ImageButtonImageStructure Basic
+ImageButtonImageStructure Hover
+ImageButtonImageStructure FormsDefaultButton
+==================================
+Firefly.Box.UI.ImageLayout
+==================================
+int value__
+ImageLayout None
+ImageLayout Tile
+ImageLayout Stretch
+ImageLayout ScaleToFit
+ImageLayout ScaleToFill
+==================================
+Firefly.Box.UI.Label
+==================================
+void ResizeToFitContent ()
+.ctor ()
+bool UseRtf {get;set;}
+string Rtf {get;set;}
+event BindingEventHandler`1 BindRtf
+==================================
+Firefly.Box.UI.Line
+==================================
+.ctor ()
+bool AntiAlias {get;set;}
+int LineWidth {get;set;}
+DashStyle LineDashStyle {get;set;}
+Point Location {get;set;}
+Size Size {get;set;}
+Point Start {get;set;}
+Point End {get;set;}
+event BindingEventHandler`1 BindStart_X
+event BindingEventHandler`1 BindStart_Y
+event BindingEventHandler`1 BindEnd_X
+event BindingEventHandler`1 BindEnd_Y
+==================================
+Firefly.Box.UI.ListBox
+==================================
+.ctor ()
+int SelectedIndex {get;set;}
+SelectionMode SelectionMode {get;set;}
+SelectedIndexCollection SelectedIndices {get;}
+==================================
+Firefly.Box.UI.ListControlBinding
+==================================
+void SelectedValueChanged ()
+.ctor (Control c)
+ControlData Data {get;set;}
+Entity ListSource {get;set;}
+ColumnBase ValueColumn {get;set;}
+ColumnBase DisplayColumn {get;set;}
+FilterCollection ListWhere {get;}
+Sort ListOrderBy {get;set;}
+string Values {get;set;}
+string DisplayValues {get;set;}
+object DataSource {get;}
+string ValueMember {get;}
+string DisplayMember {get;}
+event BindingEventHandler`1 BindValues
+event BindingEventHandler`1 BindDisplayValues
+event BindingEventHandler`1 BindListSource
+event Func`1 GetSelectedValue
+event Action`1 SetSelectedValue
+event Action`1 SetDataSource
+==================================
+Firefly.Box.UI.NumberDataControlBinding
+==================================
+.ctor (Control c)
+NumberControlData Data {get;set;}
+==================================
+Firefly.Box.UI.ObjectDataControlBinding
+==================================
+.ctor (Control c)
+ControlData Data {get;set;}
+==================================
+Firefly.Box.UI.PictureBox
+==================================
+void ReloadImage ()
+.ctor ()
+bool GdiPlusRendering {get;set;}
+string ImageLocation {get;set;}
+ImageLayout ImageLayout {get;set;}
+ImageData Data {get;set;}
+bool ClipBottomOfNonBitmapImages {get;set;}
+bool ClipBottom {get;set;}
+bool ConvertPrintedImagesToBitmap
+==================================
+Firefly.Box.UI.RadioButton
+==================================
+int GetItemsCount ()
+.ctor ()
+int Columns {get;set;}
+int SelectedIndex {get;set;}
+int RadioTextSpacing {get;set;}
+RightToLeft RightToLeftText {get;set;}
+bool ForceFixedColumnWidth {get;set;}
+RadioButtonAppearance Appearance {get;set;}
+string ImageLocation {get;set;}
+event BindingEventHandler`1 BindColumns
+==================================
+Firefly.Box.UI.RadioButtonAppearance
+==================================
+int value__
+RadioButtonAppearance Normal
+RadioButtonAppearance Button
+==================================
+Firefly.Box.UI.RefreshHiddenSubform
+==================================
+int value__
+RefreshHiddenSubform No
+RefreshHiddenSubform YesIfAttachedToHiddenControl
+RefreshHiddenSubform Yes
+==================================
+Firefly.Box.UI.RichTextBox
+==================================
+void InputCharByCommand (Char c)
+void Select (int start, int length)
+.ctor ()
+int SelectionStart {get;set;}
+string SelectedText {get;set;}
+int SelectionLength {get;set;}
+Font SelectionFont {get;set;}
+Color SelectionColor {get;set;}
+string Rtf {get;}
+RichTextBoxData Data {get;set;}
+bool OnEnterEditingSelectAllText {get;set;}
+bool UseVersion41 {get;set;}
+==================================
+Firefly.Box.UI.RtfEditor
+==================================
+.ctor ()
+string Rtf {get;set;}
+==================================
+Firefly.Box.UI.ScrollBar
+==================================
+.ctor ()
+ScrollBarData Data {get;set;}
+string InputRange {get;set;}
+ScrollOrientation ScrollOrientation {get;set;}
+Double Minimum {get;set;}
+Double Maximum {get;set;}
+Double LargeChange {get;set;}
+Double SmallChange {get;set;}
+==================================
+Firefly.Box.UI.SelectControlType
+==================================
+void AddAssembly (Assembly assembly)
+.ctor (Func`2 filterTypes, string parkOnType, Func`2 isSameType)
+==================================
+Firefly.Box.UI.Shape
+==================================
+.ctor ()
+bool Square {get;set;}
+bool RoundSquare {get;set;}
+bool Elipse {get;set;}
+bool LineNESW {get;set;}
+bool LineNWSE {get;set;}
+bool LineHorizontal {get;set;}
+bool LineVertical {get;set;}
+int LineWidth {get;set;}
+DashStyle LineDashStyle {get;set;}
+==================================
+Firefly.Box.UI.SubForm
+==================================
+void SetTask (UIController task, Action`1 runTask)
+void SetController (UIController task, Action`1 runTask)
+void SetTask (UIController task, Action`1 runTask, Action reloadTask)
+void Clear ()
+void SetController (UIController task, Action`1 runTask, Action reloadTask)
+void ReloadData ()
+void BindRefreshToColumnChange (ColumnBase[] cols)
+void SetForm (Form form)
+.ctor ()
+bool ForceReloadDataOnRefreshSubForm {get;set;}
+ControlBorderStyle Border {get;set;}
+FlowMode FlowMode {get;set;}
+Direction AllowedDirection {get;set;}
+bool AllowFocus {get;set;}
+SubFormLayout FormLayout {get;set;}
+bool AutoRefresh {get;set;}
+bool HideSelection {get;set;}
+bool OnLoadBringToFront {get;set;}
+RefreshHiddenSubform RefreshHidden {get;set;}
+bool TryFocusOnControllerChanged {get;set;}
+bool AlwaysIgnoreAdvancedAnchorOfCalledForm {get;set;}
+event EventHandler SubFormLoad
+event BindingEventHandler`1 BindTabStop
+event BindingEventHandler`1 BindAutoRefresh
+event BindingEventHandler`1 BindRefreshHidden
+event BindingEventHandler`1 BindAllowFocus
+==================================
+Firefly.Box.UI.SubFormActivationTrigger
+==================================
+int value__
+SubFormActivationTrigger Shown
+SubFormActivationTrigger UserActivation
+SubFormActivationTrigger Recompute
+==================================
+Firefly.Box.UI.SubFormLayout
+==================================
+int value__
+SubFormLayout FitToControl
+SubFormLayout WithinControl
+SubFormLayout AsForm
+==================================
+Firefly.Box.UI.TabControl
+==================================
+int GetItemsCount ()
+.ctor ()
+bool UseVisualStyles {get;set;}
+int SelectedIndex {get;set;}
+Size FixedTabItemSize {get;set;}
+Color SelectedTabColor {get;set;}
+Color SelectedTabTextColor {get;set;}
+Font SelectedTabFont {get;set;}
+string ImageListFileName {get;set;}
+string ImageListIndexes {get;set;}
+bool HotTracking {get;set;}
+string Text {get;set;}
+TabSizeMode SizeMode {get;set;}
+int TitlePadding {get;set;}
+TabHeaderPosition HeaderPosition {get;set;}
+string VisibleIndices {get;set;}
+bool AllowNoSelectedTab {get;set;}
+int LastClickedTabIndex {get;}
+event BindingEventHandler`1 BindImageListFileName
+event BindingEventHandler`1 BindImageListIndexes
+event BindingEventHandler`1 BindVisibleIndices
+==================================
+Firefly.Box.UI.TabHeaderPosition
+==================================
+int value__
+TabHeaderPosition Top
+TabHeaderPosition Bottom
+TabHeaderPosition Right
+TabHeaderPosition Left
+==================================
+Firefly.Box.UI.TabOrderMode
+==================================
+int value__
+TabOrderMode Auto
+TabOrderMode Manual
+TabOrderMode ManualIgnoringContainerHeirarchy
+==================================
+Firefly.Box.UI.TabSizeMode
+==================================
+int value__
+TabSizeMode FitToText
+TabSizeMode Fixed
+TabSizeMode FixedIgnoreTextSizes
+TabSizeMode Fill
+==================================
+Firefly.Box.UI.TextBox
+==================================
+void InputCharByCommand (Char c)
+void Select (int startPosition, int length)
+void SelectAll ()
+void ResizeToFit (int maxNumOfChars)
+.ctor ()
+string Text {get;set;}
+bool FixedColorsWhenEditing {get;set;}
+string FilesSeperator {get;}
+string Format {get;set;}
+ControlData Data {get;set;}
+bool RightToLeftByFormat {get;set;}
+bool DisplayEmptyValuesAsValues {get;set;}
+bool InputLanguageByRightToLeft {get;set;}
+bool DisableIncrementalSearchInMultiLine {get;set;}
+bool UseDataFormatInAutoSkip {get;set;}
+bool ScrollBars {get;set;}
+bool AllowVerticalScroll {get;set;}
+bool AllowHorizontalScroll {get;set;}
+bool ForceLeftAlignOnEditing {get;set;}
+bool AcceptsReturn {get;set;}
+bool UseSystemPasswordChar {get;set;}
+bool WordWrap {get;set;}
+AutoCompleteStringCollection AutoCompleteCustomSource {get;set;}
+AutoCompleteMode AutoCompleteMode {get;set;}
+AutoCompleteSource AutoCompleteSource {get;set;}
+string SelectedText {get;set;}
+int SelectionLength {get;set;}
+int SelectionStart {get;set;}
+bool ShowExpandButton {get;set;}
+bool ExpandButtonAlignedBeforeText {get;set;}
+bool AllowLeaveUsingArrowsKeysInMultiline {get;set;}
+bool AllowLeaveUsingPageKeysInMultiline {get;set;}
+bool AllowLeaveUsingEnterKeysInMultiline {get;set;}
+TextBoxExpandButtonVisibility ExpandButtonVisibility {get;set;}
+InsertKeyMode InsertKeyMode {get;set;}
+Form ExpandedTextBoxContainer {get;set;}
+bool AutoExpandTextBox {get;set;}
+bool ForceLeftToRightEditing {get;set;}
+bool OverrideEditedValueOnColumnChange {get;set;}
+bool TrimReadOnlyNumberData {get;set;}
+bool MaskInMultiline {get;set;}
+Color FocusedBackColor {get;set;}
+Color FocusedForeColor {get;set;}
+ColorScheme FocusedColorScheme {get;set;}
+string PlaceholderText {get;set;}
+Color PlaceholderForeColor {get;set;}
+ColorScheme PlaceholderColorScheme {get;set;}
+bool AllowNewLineWithoutCR {get;set;}
+bool KeepSelectionWhenOpeningExpandedTextBox {get;set;}
+event BindingEventHandler`1 BindFocusedColorScheme
+event BindingEventHandler`1 BindFormat
+event BindingEventHandler`1 BindImeMode
+event Action`1 InvalidChar
+event Action`1 InvalidInput
+event Action LengthExceeded
+event BindingEventHandler`1 BindPlaceholderText
+event BindingEventHandler`1 BindPlaceholderColorScheme
+==================================
+Firefly.Box.UI.TextBoxExpandButtonVisibility
+==================================
+int value__
+TextBoxExpandButtonVisibility OnlyWhileFocused
+TextBoxExpandButtonVisibility Always
+==================================
+Firefly.Box.UI.TextDataControlBinding
+==================================
+.ctor (Control c)
+TextControlData Data {get;set;}
+==================================
+Firefly.Box.UI.TreeView
+==================================
+void AbortMultiSelectIteration ()
+void ClearMultiSelect ()
+bool SelectNodeById (object nodeId)
+void SetRootNodeId (Func`1 rootNodeIdExpression)
+object GetValueOf (TreeNode node)
+TreeNode GetCurrentNode ()
+void RaiseForEachSelectedRow (Command command, Object[] args)
+void RaiseForEachSelectedRow (Keys key)
+.ctor ()
+TreeNodeCollection Nodes {get;}
+TreeNode SelectedNode {get;set;}
+int MultiSelectRowsCount {get;}
+int MultiSelectIterationIndex {get;}
+bool AllowMultiSelect {get;set;}
+string Format {get;set;}
+bool FullRowSelect {get;set;}
+bool HotTracking {get;set;}
+bool ShowLines {get;set;}
+bool ShowPlusMinus {get;set;}
+bool ShowRootLines {get;set;}
+TreeViewData Data {get;set;}
+TreeViewData NodeID {get;set;}
+TreeViewData ParentNodeID {get;set;}
+bool AutoExpand {get;set;}
+bool ShowRootNode {get;set;}
+bool PreloadNodes {get;set;}
+string ToolTip {get;set;}
+string ImageListLocation {get;set;}
+ImageList ImageList {get;set;}
+int ExpandedImageIndex {get;set;}
+int CollapsedImageIndex {get;set;}
+int SelectedExpandedImageIndex {get;set;}
+int SelectedCollapsedImageIndex {get;set;}
+bool KeepExpandedNodesStateAfterExit {get;set;}
+event BindingEventHandler`1 BindToolTip
+event BindingEventHandler`1 BindKeepExpandedNodesStateAfterExit
+event BindingEventHandler`1 BindAutoExpand
+event BindingEventHandler`1 BindPreloadNodes
+event BindingEventHandler`1 BindCollapsedImageIndex
+event BindingEventHandler`1 BindSelectedExpandedImageIndex
+event BindingEventHandler`1 BindSelectedCollapsedImageIndex
+event BindingEventHandler`1 BindExpandedImageIndex
+event BindingEventHandler`1 BindImageListLocation
+event BindingEventHandler`1 BindFormat
+==================================
+Firefly.Box.UI.WebBrowser
+==================================
+.ctor ()
+TextControlData Data {get;set;}
+==================================
+Firefly.Box.UI.WindowStartPosition
+==================================
+int value__
+WindowStartPosition Custom
+WindowStartPosition Default
+WindowStartPosition CenterParent
+WindowStartPosition CenterMDI
+WindowStartPosition CenterScreen
+WindowStartPosition CenterParentNonChildWindow
+==================================
+Firefly.Box.UI.Advanced.BindingEventArgs`1[T]
+==================================
+.ctor (T value)
+T Value {get;set;}
+==================================
+Firefly.Box.UI.Advanced.BindingEventHandler`1[T]
+==================================
+==================================
+Firefly.Box.UI.Advanced.BoolControlData
+==================================
+.ctor (TypedColumnBase`1 column)
+.ctor (Func`1 getValue)
+==================================
+Firefly.Box.UI.Advanced.BooleanBindingEventArgs
+==================================
+.ctor (bool value)
+==================================
+Firefly.Box.UI.Advanced.ButtonClickEventArgs
+==================================
+void Raise (Command command, Object[] args)
+void Raise (CustomCommand command, Object[] args)
+void Raise (CommandWithArgs command)
+void Raise (Keys keys)
+==================================
+Firefly.Box.UI.Advanced.ButtonClickEventHandler
+==================================
+==================================
+Firefly.Box.UI.Advanced.ButtonData
+==================================
+.ctor (TextColumn column)
+.ctor (Func`1 expression)
+object Value {get;}
+==================================
+Firefly.Box.UI.Advanced.CheckBoxData
+==================================
+.ctor (BoolColumn column)
+.ctor (Func`1 getCurrentValue)
+==================================
+Firefly.Box.UI.Advanced.ColorBindingEventArgs
+==================================
+.ctor (Color value)
+==================================
+Firefly.Box.UI.Advanced.ColorSchemeBindingEventArgs
+==================================
+.ctor (ColorScheme value)
+==================================
+Firefly.Box.UI.Advanced.ContainsDataAttribute
+==================================
+.ctor ()
+==================================
+Firefly.Box.UI.Advanced.ContextMenuStripBindingEventArgs
+==================================
+.ctor (ContextMenuStrip value)
+==================================
+Firefly.Box.UI.Advanced.ControlBase
+==================================
+void AddCustomBind (Func`1 evalutateValue, Action`1 setPropertiesAcordingToValues)
+void TryFocus ()
+bool ShouldSerializeTabIndex ()
+void InputCharByCommand (Char c)
+void ResetForeColor ()
+void ResetBackColor ()
+.ctor ()
+AdvancedAnchor AdvancedAnchor {get;set;}
+ControlStyle Style {get;set;}
+string ToolTip {get;set;}
+ColorScheme ColorScheme {get;set;}
+Color ForeColor {get;set;}
+Color BackColor {get;set;}
+Color BorderColor {get;set;}
+ColorScheme BorderColorScheme {get;set;}
+RightToLeft RightToLeft {get;set;}
+bool RightToLeftLayout {get;set;}
+bool AllowDrag {get;set;}
+object Tag {get;set;}
+bool Visible {get;set;}
+bool Available {get;}
+bool Enabled {get;set;}
+bool FixedBackColorInNonFlatStyles {get;set;}
+bool InnerBorderInStandardStyle {get;set;}
+bool FixedDisabledBackColor {get;set;}
+bool FixedDisabledReadonlyBackColorForFlatStyleNonTransparentBackground {get;set;}
+ControlBinding BoundTo {get;set;}
+bool AllowPaintByParent {get;set;}
+int DeferredLeft {get;set;}
+int DeferredTop {get;set;}
+int DeferredWidth {get;set;}
+int DeferredHeight {get;set;}
+ContextMenuStrip ContextMenuStrip {get;set;}
+int TabIndex {get;set;}
+int ZOrder {get;set;}
+bool AbsoluteBindTop {get;set;}
+bool ForceRelativeBindLeftWhenRightToLeftYes {get;set;}
+event Action BindProperties
+event Action Load
+event BindingEventHandler`1 BindAllowDrag
+event BindingEventHandler`1 BindAllowDrop
+event BindingEventHandler`1 BindVisible
+event BindingEventHandler`1 BindToolTip
+event BindingEventHandler`1 BindEnabled
+event BindingEventHandler`1 BindTabIndex
+event BindingEventHandler`1 BindColorScheme
+event BindingEventHandler`1 BindBorderColorScheme
+event BindingEventHandler`1 BindForeColor
+event BindingEventHandler`1 BindBackColor
+event BindingEventHandler`1 BindBorderColor
+event BindingEventHandler`1 BindContextMenuStrip
+event BindingEventHandler`1 BindStyle
+event BindingEventHandler`1 BindLeft
+event BindingEventHandler`1 BindTop
+event BindingEventHandler`1 BindWidth
+event BindingEventHandler`1 BindHeight
+String[] DragDropFormats
+IDataObject DragDropData
+DragEventArgs DragDropEventArgs
+Control DragDropControl
+==================================
+Firefly.Box.UI.Advanced.ControlData
+==================================
+string ToString (string format)
+string LastValueToString (string format, Boolean& isText)
+ControlData FromBool (Func`1 expression)
+ControlData FromDate (Func`1 expression)
+ControlData FromTime (Func`1 expression)
+ControlData FromNumber (Func`1 expression)
+ControlData FromText (Func`1 expression)
+.ctor (ColumnBase column)
+ColumnBase Column {get;}
+object Value {get;}
+==================================
+Firefly.Box.UI.Advanced.ControlExtender
+==================================
+bool ShouldSerializeAdvancedAnchor ()
+Point GetAutoScrollPosition ()
+bool ShouldSerializeBoundTo ()
+void ResetBoundTo ()
+.ctor ()
+int ZOrder {get;set;}
+bool AllowFocus {get;set;}
+bool AllowFocusWhenNoRows {get;set;}
+bool Enabled {get;set;}
+bool Visible {get;set;}
+AdvancedAnchor AdvancedAnchor {get;set;}
+Control Control {get;set;}
+ContainerControl ContainerControl {get;set;}
+ISite Site {set;}
+ControlBinding BoundTo {get;set;}
+event BindingEventHandler`1 BindEnabled
+event BindingEventHandler`1 BindVisible
+event BindingEventHandler`1 BindAllowFocus
+event Action BindProperties
+event BindingEventHandler`1 BindWidth
+event BindingEventHandler`1 BindLeft
+event BindingEventHandler`1 BindHeight
+event BindingEventHandler`1 BindTop
+event Action Enter
+event Action Leave
+event Action InputValidation
+==================================
+Firefly.Box.UI.Advanced.ControlStyleBindingEventArgs
+==================================
+.ctor (ControlStyle value)
+==================================
+Firefly.Box.UI.Advanced.DateControlData
+==================================
+DateControlData FromDate (Func`1 expression)
+.ctor (TypedColumnBase`1 column)
+.ctor (Func`1 getValue)
+==================================
+Firefly.Box.UI.Advanced.FloatBindingEventArgs
+==================================
+.ctor (Single value)
+==================================
+Firefly.Box.UI.Advanced.FontBindingEventArgs
+==================================
+.ctor (Font value)
+==================================
+Firefly.Box.UI.Advanced.FontSchemeBindingEventArgs
+==================================
+.ctor (FontScheme value)
+==================================
+Firefly.Box.UI.Advanced.GradientStyle
+==================================
+int value__
+GradientStyle None
+GradientStyle Horizontal
+GradientStyle DiagonalLeft
+GradientStyle DiagonalRight
+GradientStyle Center
+GradientStyle Vertical
+GradientStyle VerticalMirror
+GradientStyle HorizontalMirror
+GradientStyle DiagonalLeftMirror
+GradientStyle CornerTopLeft
+GradientStyle CornerBottomRight
+GradientStyle VerticalWide
+GradientStyle HorizontalWide
+GradientStyle CornerBottomLeft
+==================================
+Firefly.Box.UI.Advanced.GridScrollBarBase
+==================================
+void SetScrollingHandler (IGridScrollBarScrollingHandler scrollingHandler)
+int Minimum {get;set;}
+int Maximum {get;set;}
+int Value {get;set;}
+int LargeChange {get;set;}
+bool ExtraUpperTrack {get;set;}
+bool ExtraLowerTrack {get;set;}
+bool UseVisualStyles {get;set;}
+==================================
+Firefly.Box.UI.Advanced.IButtonControlBindingEventArgs
+==================================
+.ctor (IButtonControl value)
+==================================
+Firefly.Box.UI.Advanced.IContextMenu
+==================================
+bool IsEmpty ()
+==================================
+Firefly.Box.UI.Advanced.IGridScrollBarScrollingHandler
+==================================
+void SmallDecrement ()
+void SmallIncrement ()
+void LargeDecrement ()
+void LargeIncrement ()
+void Start ()
+void End ()
+==================================
+Firefly.Box.UI.Advanced.ImageData
+==================================
+ImageData FromText (Func`1 expression)
+ImageData FromByteArray (Func`1 expresion)
+.ctor (ByteArrayColumn column)
+.ctor (TextColumn column)
+.ctor (Func`1 expression)
+==================================
+Firefly.Box.UI.Advanced.ImeModeBindingEventArgs
+==================================
+.ctor (ImeMode value)
+==================================
+Firefly.Box.UI.Advanced.InputControlBase
+==================================
+void InvokeExpand ()
+void TryFocus (Action runAfterFocused)
+.ctor ()
+bool ReadOnly {get;set;}
+bool AllowChangeInBrowse {get;set;}
+bool AllowFocusWhenNoRows {get;set;}
+bool AllowFocus {get;set;}
+FlowMode FlowMode {get;set;}
+Direction AllowedDirection {get;set;}
+bool IgnoreMouseActivationWhileDisabled {get;set;}
+event Action Change
+event Action Enter
+event Action Leave
+event Action InputValidation
+event Action Expand
+event BindingEventHandler`1 BindAllowFocus
+event BindingEventHandler`1 BindReadOnly
+event BindingEventHandler`1 BindTabStop
+==================================
+Firefly.Box.UI.Advanced.IntBindingEventArgs
+==================================
+.ctor (int value)
+==================================
+Firefly.Box.UI.Advanced.ListControlBase
+==================================
+void ProvideListValues (Action`2 listValuesCollector)
+String[] Items {get;}
+bool InputLanguageByContent {get;set;}
+ControlData Data {get;set;}
+bool DisableValuesValidation {get;set;}
+bool ClearListIfListSourceHasNoRowsAndDisplayValueWasSet {get;set;}
+string Values {get;set;}
+string DisplayValues {get;set;}
+Entity ListSource {get;set;}
+ColumnBase ValueColumn {get;set;}
+ColumnBase DisplayColumn {get;set;}
+FilterCollection ListWhere {get;}
+Sort ListOrderBy {get;set;}
+bool IgnoreEmptyBoundValues {get;set;}
+event BindingEventHandler`1 BindListSource
+event BindingEventHandler`1 BindAllowChangeInBrowse
+event BindingEventHandler`1 BindValues
+event BindingEventHandler`1 BindDisplayValues
+==================================
+Firefly.Box.UI.Advanced.NumberControlData
+==================================
+.ctor (TypedColumnBase`1 column)
+.ctor (Func`1 getValue)
+==================================
+Firefly.Box.UI.Advanced.RefreshHiddenSubformBindingEventArgs
+==================================
+.ctor (RefreshHiddenSubform value)
+==================================
+Firefly.Box.UI.Advanced.RichTextBoxData
+==================================
+RichTextBoxData FromText (Func`1 func)
+RichTextBoxData FromByteArray (Func`1 func)
+.ctor (ByteArrayColumn column)
+==================================
+Firefly.Box.UI.Advanced.ScrollBarData
+==================================
+.ctor (NumberColumn column)
+.ctor (Func`1 getCurrentValue)
+==================================
+Firefly.Box.UI.Advanced.StringBindingEventArgs
+==================================
+.ctor (string value)
+==================================
+Firefly.Box.UI.Advanced.TextControlBase
+==================================
+string ToString ()
+void ResetFont ()
+Size MeasureString (string text)
+Size MeasureString (int length)
+Size MeasureString (int length, Font f, ContentAlignment alignment, bool rightToLeft, bool multiLine, int textAngle, bool useMnemonic, bool rightToLeftLayout)
+Size MeasureString (string t, Font f, ContentAlignment alignment, bool rightToLeft, bool multiLine, int textAngle, bool useMnemonic, bool rightToLeftLayout)
+.ctor ()
+ControlBorderStyle Border {get;set;}
+FontScheme FontScheme {get;set;}
+bool UseMnemonic {get;set;}
+Font Font {get;set;}
+string Text {get;set;}
+ContentAlignment Alignment {get;set;}
+bool Multiline {get;set;}
+int TextAngle {get;set;}
+bool DrawDisabledWhiteContour {get;set;}
+Color BackGradientColor2 {get;set;}
+Color BackGradientColor1 {get;set;}
+GradientStyle BackGradientStyle {get;set;}
+ColorScheme BackGradientColorScheme {get;set;}
+bool IgnoreMnemonicWhenDisabled {get;set;}
+event BindingEventHandler`1 BindFont
+event BindingEventHandler`1 BindBackGradientColorScheme
+event BindingEventHandler`1 BindFontScheme
+event BindingEventHandler`1 BindText
+==================================
+Firefly.Box.UI.Advanced.TextControlData
+==================================
+.ctor (TypedColumnBase`1 column)
+.ctor (Func`1 getValue)
+==================================
+Firefly.Box.UI.Advanced.TreeViewData
+==================================
+.ctor (ColumnBase column)
+==================================
+Firefly.Box.UI.Advanced.TypedControlData`1[T]
+==================================
+T GetCurrentValue ()
+.ctor (TypedColumnBase`1 column)
+.ctor (Func`1 getValue)
+==================================
+Firefly.Box.UI.Advanced.ValueInheritanceTypeDescriptionProvider
+==================================
+ICustomTypeDescriptor GetTypeDescriptor (Type objectType, object instance)
+ICustomTypeDescriptor GetExtendedTypeDescriptor (object instance)
+string GetFullComponentName (object component)
+Type GetReflectionType (Type objectType, object instance)
+object CreateInstance (IServiceProvider provider, Type objectType, Type[] argTypes, Object[] args)
+IDictionary GetCache (object instance)
+.ctor ()
+==================================
+Firefly.Box.UI.Designer.AddDelegate
+==================================
+==================================
+Firefly.Box.UI.Designer.ControlWithDataSerializer
+==================================
+object Deserialize (IDesignerSerializationManager manager, object codeObject)
+object Serialize (IDesignerSerializationManager manager, object value)
+.ctor ()
+==================================
+Firefly.Box.UI.Designer.DocumentDesigner`1[ControlType]
+==================================
+void BuildDesigner (IDesignerBuilder`1 builder)
+.ctor ()
+DesignerVerbCollection Verbs {get;}
+DesignerActionListCollection ActionLists {get;}
+ControlType Instance {get;}
+==================================
+Firefly.Box.UI.Designer.IControlProperties
+==================================
+void SetProperty (string propertyName, object value)
+==================================
+Firefly.Box.UI.Designer.IDesignerBuilder`1[ControlType]
+==================================
+void AddAction (string name, Action action)
+void AddProperty (string propertyMemberName, string name)
+void AddProperty (string propertyMemberName)
+void Add (AddDelegate addDelegate)
+void AddDataProperty ()
+ControlType Instance {get;}
+IControlProperties ControlProperties {get;}
+==================================
+Firefly.Box.UI.Designer.ParentControlDesigner`1[ControlType]
+==================================
+void BuildDesigner (IDesignerBuilder`1 builder)
+.ctor ()
+DesignerVerbCollection Verbs {get;}
+DesignerActionListCollection ActionLists {get;}
+ControlType Instance {get;}
+==================================
+Firefly.Box.UnderConstruction.ContextManager
+==================================
+void Process (HttpContext context)
+.ctor (Func`2 factory)
+==================================
+Firefly.Box.UnderConstruction.WebUIController
+==================================
+void Activate (TheUI ui)
+void NextRow (TheUI ui)
+.ctor ()
+ColumnCollection Columns {get;}
+Entity From {set;}
+RelationCollection Relations {get;}
+FilterCollection Where {get;}
+EntityCollection Entities {get;}
+HtmlUI Html {get;}
+event Action EnterRow
+event Action LeaveRow
+==================================
+Firefly.Box.UnderConstruction.WebUIController+HtmlUI
+==================================
+void BindInput (ColumnBase data, string inputID)
+void BindNextRowAction (string id)
+.ctor ()
+==================================
+Firefly.Box.UnderConstruction.WebUIController+TheUI
+==================================
+void SetText (string id, string value)
+void BindClickToFormMethod (string id, string method)
+
+
+****   Type Summary *******
+Firefly.Box.AbortRowEventArgs
+Firefly.Box.AbortRowEventHandler
+Firefly.Box.Activities
+Firefly.Box.BeforeIncrementalSearchEventArgs
+Firefly.Box.BeforeIncrementalSearchHandler
+Firefly.Box.Bool
+Firefly.Box.BusinessProcess
+Firefly.Box.BusinessProcess+AdvancedSettings
+Firefly.Box.Command
+Firefly.Box.CommandWithArgs
+Firefly.Box.Context
+Firefly.Box.ContextAndSharedValue`1[T]
+Firefly.Box.ContextStatic`1[T]
+Firefly.Box.ContextStaticDictionary`2[Tkey,TType]
+Firefly.Box.CustomCommand
+Firefly.Box.CustomCommandAllowInvokeByKey
+Firefly.Box.CustomCommandPrecondition
+Firefly.Box.Date
+Firefly.Box.ExitTiming
+Firefly.Box.FocusedContextChanged
+Firefly.Box.Group
+Firefly.Box.Handler
+Firefly.Box.HandlerScope
+Firefly.Box.IncrementalSearchEventArgs
+Firefly.Box.IncrementalSearchHandler
+Firefly.Box.IParameterBase
+Firefly.Box.LockingStrategy
+Firefly.Box.Number
+Firefly.Box.Number+DecimalNumber
+Firefly.Box.Number+IntNumber
+Firefly.Box.Relation
+Firefly.Box.RelationType
+Firefly.Box.RowsProgressEventArgs
+Firefly.Box.RowsProgressHandler
+Firefly.Box.Sort
+Firefly.Box.SortDirection
+Firefly.Box.SortSegment
+Firefly.Box.Text
+Firefly.Box.Text+DefaultTextComparer
+Firefly.Box.Text+ITextComparer
+Firefly.Box.Time
+Firefly.Box.TransactionScopes
+Firefly.Box.TransactionType
+Firefly.Box.UIController
+Firefly.Box.UIController+AdvancedSettings
+Firefly.Box.Advanced.CachedRowsInfo
+Firefly.Box.Advanced.CancelEventArgs
+Firefly.Box.Advanced.CancelEventHandler
+Firefly.Box.Advanced.ColumnNotAddedToColumnCollection
+Firefly.Box.Advanced.Comparer
+Firefly.Box.Advanced.DataTypeBase
+Firefly.Box.Advanced.FlowAbortException
+Firefly.Box.Advanced.FromNotSetInTreeViewTaskException
+Firefly.Box.Advanced.GroupCollection
+Firefly.Box.Advanced.HandlerCollection
+Firefly.Box.Advanced.HandlerInvokeEventArgs
+Firefly.Box.Advanced.HandlerInvokeHandler
+Firefly.Box.Advanced.ICanBeTranslatedToByteArray
+Firefly.Box.Advanced.IllegalActivityException
+Firefly.Box.Advanced.InUIException
+Firefly.Box.Advanced.ITask
+Firefly.Box.Advanced.KeepNewRowValuesVisibleAfterExit
+Firefly.Box.Advanced.ModuleController
+Firefly.Box.Advanced.ModuleController+AdvancedSettings
+Firefly.Box.Advanced.RelationCollection
+Firefly.Box.Advanced.RelationLoadHandler
+Firefly.Box.Advanced.SavingRowEventArgs
+Firefly.Box.Advanced.SavingRowEventHandler
+Firefly.Box.Advanced.SortSegmentCollection
+Firefly.Box.Advanced.StartOnRowWhereErrorEventArgs
+Firefly.Box.Advanced.StartOnRowWhereErrorHandler
+Firefly.Box.Advanced.TaskCollection
+Firefly.Box.Advanced.TaskInitializationException
+Firefly.Box.Advanced.TemplateView
+Firefly.Box.Advanced.UIOptions
+Firefly.Box.Data.ArrayColumn`1[dataType]
+Firefly.Box.Data.BoolColumn
+Firefly.Box.Data.ByteArrayColumn
+Firefly.Box.Data.DateColumn
+Firefly.Box.Data.DateTimeColumn
+Firefly.Box.Data.Entity
+Firefly.Box.Data.Entity+PrimaryKeyAttribute
+Firefly.Box.Data.EnumColumn`1[enumType]
+Firefly.Box.Data.NumberColumn
+Firefly.Box.Data.TextColumn
+Firefly.Box.Data.TimeColumn
+Firefly.Box.Data.Advanced.AbortAllTasksException
+Firefly.Box.Data.Advanced.AbortTaskException
+Firefly.Box.Data.Advanced.ColumnBase
+Firefly.Box.Data.Advanced.ColumnCollection
+Firefly.Box.Data.Advanced.CustomColumnBase`1[dataType]
+Firefly.Box.Data.Advanced.CustomFilterCollector
+Firefly.Box.Data.Advanced.DynamicFilter
+Firefly.Box.Data.Advanced.EntityCollection
+Firefly.Box.Data.Advanced.FilterBase
+Firefly.Box.Data.Advanced.FilterCollection
+Firefly.Box.Data.Advanced.FormatInfo
+Firefly.Box.Data.Advanced.ICustomFilterMember
+Firefly.Box.Data.Advanced.IEntityOnSavingRowEventArgs
+Firefly.Box.Data.Advanced.NumberFormatInfo
+Firefly.Box.Data.Advanced.RollbackException
+Firefly.Box.Data.Advanced.RowWasChangedException
+Firefly.Box.Data.Advanced.RowWasChangedException+Info
+Firefly.Box.Data.Advanced.RowWasChangedHelper
+Firefly.Box.Data.Advanced.SortCollection
+Firefly.Box.Data.Advanced.TextFormatHelper
+Firefly.Box.Data.Advanced.TextFormatInfo
+Firefly.Box.Data.Advanced.TypedColumnBase`1[dataType]
+Firefly.Box.Data.Advanced.ValueChangedEventArgs`1[dataType]
+Firefly.Box.Data.Advanced.ValueChangedHandler`1[dataType]
+Firefly.Box.Data.DataProvider.DatabaseErrorEventArgs
+Firefly.Box.Data.DataProvider.DatabaseErrorEventHandler
+Firefly.Box.Data.DataProvider.DatabaseErrorException
+Firefly.Box.Data.DataProvider.DatabaseErrorHandler
+Firefly.Box.Data.DataProvider.DatabaseErrorHandlingStrategy
+Firefly.Box.Data.DataProvider.DatabaseErrorType
+Firefly.Box.Data.DataProvider.DataSetDataProvider
+Firefly.Box.Data.DataProvider.FilterItemBridgeToIValue
+Firefly.Box.Data.DataProvider.IColumnStorageSrategy`1[T]
+Firefly.Box.Data.DataProvider.IEntityDataProvider
+Firefly.Box.Data.DataProvider.IFilter
+Firefly.Box.Data.DataProvider.IFilterBuilder
+Firefly.Box.Data.DataProvider.IFilterItem
+Firefly.Box.Data.DataProvider.IFilterItemSaver
+Firefly.Box.Data.DataProvider.IJoin
+Firefly.Box.Data.DataProvider.IRow
+Firefly.Box.Data.DataProvider.IRowsProvider
+Firefly.Box.Data.DataProvider.IRowsReader
+Firefly.Box.Data.DataProvider.IRowsReaderProviderBridgeToNormalReader
+Firefly.Box.Data.DataProvider.IRowsSource
+Firefly.Box.Data.DataProvider.IRowStorage
+Firefly.Box.Data.DataProvider.ITransaction
+Firefly.Box.Data.DataProvider.IValue
+Firefly.Box.Data.DataProvider.IValueLoader
+Firefly.Box.Data.DataProvider.IValueSaver
+Firefly.Box.Data.DataProvider.UnderConstruction.InMemoryDatabase
+Firefly.Box.Data.Storage.DateTimeDateStorage
+Firefly.Box.Data.Storage.StringDateStorage
+Firefly.Box.Data.Storage.StringTextStorage
+Firefly.Box.Data.UnderConstruction.EntityBindingSource
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+ColumnCollection
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+RelationCollection
+Firefly.Box.Data.UnderConstruction.EntityBindingSource+BindingSourceRow
+Firefly.Box.Data.UnderConstruction.GenericIterator`1[T]
+Firefly.Box.Data.UnderConstruction.IBatchRowCreator`1[T]
+Firefly.Box.Data.UnderConstruction.IIteratorRow
+Firefly.Box.Data.UnderConstruction.Iterator
+Firefly.Box.Data.UnderConstruction.Row
+Firefly.Box.Flow.CachedTask`1[taskClass]
+Firefly.Box.Flow.Direction
+Firefly.Box.Flow.FlowMode
+Firefly.Box.Flow.IFlowVisitor
+Firefly.Box.Flow.NoColumnToFocusException
+Firefly.Box.Flow.UserFlow
+Firefly.Box.Flow.UserFlowDisabledException
+Firefly.Box.Interop.ActiveXColumn`1[activeXType]
+Firefly.Box.Interop.ComColumn`1[dataType]
+Firefly.Box.Interop.UI.ActiveX
+Firefly.Box.Interop.UI.ActiveXData
+Firefly.Box.Printing.EndPageDelegate
+Firefly.Box.Printing.PrinterWriter
+Firefly.Box.Printing.ReportLayout
+Firefly.Box.Printing.ReportLayout+ReportFormDesigner
+Firefly.Box.Printing.ReportSection
+Firefly.Box.Printing.ReportSection+ReportSectionDesigner
+Firefly.Box.Printing.Advanced.IBrush
+Firefly.Box.Printing.Advanced.IPageContent
+Firefly.Box.Printing.Advanced.IPageDrawer
+Firefly.Box.Printing.Advanced.IPen
+Firefly.Box.Printing.Advanced.IPrintingUnitConvertor
+Firefly.Box.Printing.Advanced.IPrintJob
+Firefly.Box.Printing.Advanced.PageDrawerClass
+Firefly.Box.Printing.Advanced.StringDrawingProperties
+Firefly.Box.Testing.BulkTester
+Firefly.Box.Testing.Should
+Firefly.Box.Testing.TempVal
+Firefly.Box.UI.AdvancedAnchor
+Firefly.Box.UI.BoolDataControlBinding
+Firefly.Box.UI.Button
+Firefly.Box.UI.ButtonState
+Firefly.Box.UI.ButtonStyle
+Firefly.Box.UI.CheckBox
+Firefly.Box.UI.CheckBoxAppearance
+Firefly.Box.UI.ColorScheme
+Firefly.Box.UI.ComboBox
+Firefly.Box.UI.ControlBinding
+Firefly.Box.UI.ControlBorderStyle
+Firefly.Box.UI.ControlForSpecialAnchorManager
+Firefly.Box.UI.ControlStyle
+Firefly.Box.UI.DataControlBinding`1[T]
+Firefly.Box.UI.DateDataControlBinding
+Firefly.Box.UI.DummyGridHotSpot
+Firefly.Box.UI.FontScheme
+Firefly.Box.UI.Form
+Firefly.Box.UI.Form+IFormDesignerHelper
+Firefly.Box.UI.Form+FormDesigner
+Firefly.Box.UI.Form+RECT
+Firefly.Box.UI.Grid
+Firefly.Box.UI.Grid+IGridPainterUnderConstructionInterfaceWILLCHANGE
+Firefly.Box.UI.GridActiveRowStyle
+Firefly.Box.UI.GridColumn
+Firefly.Box.UI.GridColumnHeaderButton
+Firefly.Box.UI.GridMultiSelectRowStyle
+Firefly.Box.UI.GridRowColorStyle
+Firefly.Box.UI.GridStartOnRowPosition
+Firefly.Box.UI.GroupBox
+Firefly.Box.UI.IDataBinder
+Firefly.Box.UI.IDataBoundControl
+Firefly.Box.UI.ImageButtonImageStructure
+Firefly.Box.UI.ImageLayout
+Firefly.Box.UI.Label
+Firefly.Box.UI.Line
+Firefly.Box.UI.ListBox
+Firefly.Box.UI.ListControlBinding
+Firefly.Box.UI.NumberDataControlBinding
+Firefly.Box.UI.ObjectDataControlBinding
+Firefly.Box.UI.PictureBox
+Firefly.Box.UI.RadioButton
+Firefly.Box.UI.RadioButtonAppearance
+Firefly.Box.UI.RefreshHiddenSubform
+Firefly.Box.UI.RichTextBox
+Firefly.Box.UI.RtfEditor
+Firefly.Box.UI.ScrollBar
+Firefly.Box.UI.SelectControlType
+Firefly.Box.UI.Shape
+Firefly.Box.UI.SubForm
+Firefly.Box.UI.SubFormActivationTrigger
+Firefly.Box.UI.SubFormLayout
+Firefly.Box.UI.TabControl
+Firefly.Box.UI.TabHeaderPosition
+Firefly.Box.UI.TabOrderMode
+Firefly.Box.UI.TabSizeMode
+Firefly.Box.UI.TextBox
+Firefly.Box.UI.TextBoxExpandButtonVisibility
+Firefly.Box.UI.TextDataControlBinding
+Firefly.Box.UI.TreeView
+Firefly.Box.UI.WebBrowser
+Firefly.Box.UI.WindowStartPosition
+Firefly.Box.UI.Advanced.BindingEventArgs`1[T]
+Firefly.Box.UI.Advanced.BindingEventHandler`1[T]
+Firefly.Box.UI.Advanced.BoolControlData
+Firefly.Box.UI.Advanced.BooleanBindingEventArgs
+Firefly.Box.UI.Advanced.ButtonClickEventArgs
+Firefly.Box.UI.Advanced.ButtonClickEventHandler
+Firefly.Box.UI.Advanced.ButtonData
+Firefly.Box.UI.Advanced.CheckBoxData
+Firefly.Box.UI.Advanced.ColorBindingEventArgs
+Firefly.Box.UI.Advanced.ColorSchemeBindingEventArgs
+Firefly.Box.UI.Advanced.ContainsDataAttribute
+Firefly.Box.UI.Advanced.ContextMenuStripBindingEventArgs
+Firefly.Box.UI.Advanced.ControlBase
+Firefly.Box.UI.Advanced.ControlData
+Firefly.Box.UI.Advanced.ControlExtender
+Firefly.Box.UI.Advanced.ControlStyleBindingEventArgs
+Firefly.Box.UI.Advanced.DateControlData
+Firefly.Box.UI.Advanced.FloatBindingEventArgs
+Firefly.Box.UI.Advanced.FontBindingEventArgs
+Firefly.Box.UI.Advanced.FontSchemeBindingEventArgs
+Firefly.Box.UI.Advanced.GradientStyle
+Firefly.Box.UI.Advanced.GridScrollBarBase
+Firefly.Box.UI.Advanced.IButtonControlBindingEventArgs
+Firefly.Box.UI.Advanced.IContextMenu
+Firefly.Box.UI.Advanced.IGridScrollBarScrollingHandler
+Firefly.Box.UI.Advanced.ImageData
+Firefly.Box.UI.Advanced.ImeModeBindingEventArgs
+Firefly.Box.UI.Advanced.InputControlBase
+Firefly.Box.UI.Advanced.IntBindingEventArgs
+Firefly.Box.UI.Advanced.ListControlBase
+Firefly.Box.UI.Advanced.NumberControlData
+Firefly.Box.UI.Advanced.RefreshHiddenSubformBindingEventArgs
+Firefly.Box.UI.Advanced.RichTextBoxData
+Firefly.Box.UI.Advanced.ScrollBarData
+Firefly.Box.UI.Advanced.StringBindingEventArgs
+Firefly.Box.UI.Advanced.TextControlBase
+Firefly.Box.UI.Advanced.TextControlData
+Firefly.Box.UI.Advanced.TreeViewData
+Firefly.Box.UI.Advanced.TypedControlData`1[T]
+Firefly.Box.UI.Advanced.ValueInheritanceTypeDescriptionProvider
+Firefly.Box.UI.Designer.AddDelegate
+Firefly.Box.UI.Designer.ControlWithDataSerializer
+Firefly.Box.UI.Designer.DocumentDesigner`1[ControlType]
+Firefly.Box.UI.Designer.IControlProperties
+Firefly.Box.UI.Designer.IDesignerBuilder`1[ControlType]
+Firefly.Box.UI.Designer.ParentControlDesigner`1[ControlType]
+Firefly.Box.UnderConstruction.ContextManager
+Firefly.Box.UnderConstruction.WebUIController
+Firefly.Box.UnderConstruction.WebUIController+HtmlUI
+Firefly.Box.UnderConstruction.WebUIController+TheUI

@@ -73,7 +73,12 @@
 <p>Then we can set the Table as the Main table in our controller by setting the From in the constructor</p>
 <pre data-line="" class="language-csdiff line-numbers"><code>From = MyOrders; </code></pre>
 <p><strong>Designing the View</strong><br />
-To be able to see the Columns of the table in the designer we need to build the project first
+To open the view, put the cursor on the view in the <code>OnLoad</code> method and press F12. F12 opens the view's code, not the designer. To open the designer do either:</p>
+<ul>
+<li>Right-click the view file (for example <code>ShowOrders.View.cs</code>) in the Solution Explorer and choose <strong>View Designer</strong>.</li>
+<li>With the code file open, press Shift+F7. This switches between the code and the designer, and F7 switches back.</li>
+</ul>
+<p>To be able to see the Columns of the table in the designer we need to build the project first
 To see the Controls comes from the migrated code - run the 'Setup Toolbox' wizard from the designer:
 RightClick on the window
 Select setup Toolbox
