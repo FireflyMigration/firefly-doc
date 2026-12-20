@@ -17,7 +17,9 @@ In the next session the UIController will be explained.
 1. Stand on the Project where you want to create the folder and RightClick
 2. Select 'Add' -> 'New Folder'
 3. Give it a name
-  
+
+**In this demo:** right-click the **Northwind** project and create a folder named `Training`, and inside it a folder named `SimpleScreen`. (The folder names become part of the class's namespace, which is why the menu call below starts with `Training.SimpleScreen`.) From the next exercise onward we'll use a single folder named `Exercises` instead.
+
 
 ###### To create a new UI Controller:
 1. In the solution explorer right click on the Folder you would like to add the new UI controller to it

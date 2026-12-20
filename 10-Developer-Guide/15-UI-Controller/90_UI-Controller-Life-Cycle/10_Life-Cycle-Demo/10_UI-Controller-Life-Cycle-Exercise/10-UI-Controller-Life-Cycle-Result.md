@@ -1,6 +1,6 @@
 ﻿# UI Controller Life cycle result
 
-The **ShowOrderDetails** class should look like :
+The **ShowProducts** class should look like :
 ```csdiff
 using System;
 using System.Collections.Generic;
