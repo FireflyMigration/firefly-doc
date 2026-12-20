@@ -49,7 +49,7 @@
 <ul>
 <li><code>AllowUpdate</code> - to see if we can update in this controller</li>
 <li><code>From</code> - to see the main table of this controller</li>
-<li><code>Where</code> - to see the current controller</li>
+<li><code>Where</code> - to see the current filter of this controller</li>
 <li><code>OrderBy</code> - the sort of the current controller</li>
 <li><code>Relations</code> - to see the different relations and their info</li>
 <li><code>Columns</code> - to see the columns in this controller</li>
@@ -58,6 +58,13 @@
 <li><p>Explain how to uncheck the &quot;Show External Code&quot; menu item, to only see relevant information while we debug and avoid the &quot;Symbol file not loaded&quot; message in visual studio</p>
 </li>
 </ul>
+<h3 id="why-shiftf12-and-not-the-pause-button">Why Shift+F12 and not the Pause button?</h3>
+<p>You can also stop a running application with the <strong>Pause</strong> (Break All) button in Visual Studio. It won't give you the controller's information:</p>
+<ul>
+<li><strong>Pause</strong> stops the program at a random moment. Usually it is just waiting for you to click something, and at that point it is running Windows' own code, not C#. Visual Studio can't read your C# values there, so Watch shows <em>&quot;Cannot evaluate expression because a native frame is on the top of the call stack.&quot;</em></li>
+<li><strong>Shift+F12</strong> is the program stopping <em>itself</em>, from inside C# code. So you can read your C# values in Watch, such as the current screen's <code>Where</code>, <code>OrderBy</code> and <code>Relations</code>.</li>
+</ul>
+<p><strong>Shift+F12 only works while the application is running under the Visual Studio debugger</strong> (start it with <strong>F5</strong>, <em>Start Debugging</em>). If you started it without the debugger (for example <strong>Ctrl+F5</strong> or by running the exe), the application shows the warning <em>&quot;Visual Studio is not attached&quot;</em> and nothing stops.</p>
 <iframe width="560" height="315" src="https://www.youtube.com/embed/u1mZ96tSHpE?list=PL1DEQjXG2xnKwhPzEwuvVkEL7a_D9-pkL" frameborder="0" allowfullscreen></iframe>
 <ul>
 <li><a href="exercise-using-debug-information.html">Exercise Using Debug Information</a></li>

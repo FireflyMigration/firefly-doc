@@ -40,12 +40,52 @@
 
                 <div class="content"><h1 id="message-class">Message Class</h1>
 <p>In this page we'll review the different methods of the <code>Message</code> class:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What it does</th>
+<th>Stops the flow?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Message.ShowError(&quot;text&quot;)</code></td>
+<td>Shows the message in an <strong>error message box</strong>.</td>
+<td><strong>Yes.</strong> In <code>OnSavingRow</code> the row is not saved and the user can't move on until the value is fixed.</td>
+</tr>
+<tr>
+<td><code>Message.ShowErrorInStatusBar(&quot;text&quot;)</code></td>
+<td>Shows the error in the <strong>status bar</strong> at the bottom of the window, with no message box.</td>
+<td><strong>Yes</strong>, the same as <code>ShowError</code>.</td>
+</tr>
+<tr>
+<td><code>Message.ShowWarning(&quot;text&quot;)</code></td>
+<td>Shows the message in a <strong>warning message box</strong>.</td>
+<td><strong>No.</strong> It only informs the user, who can continue, and the row is saved.</td>
+</tr>
+<tr>
+<td><code>Message.ShowWarningInStatusBar(&quot;text&quot;)</code></td>
+<td>Shows the warning in the <strong>status bar</strong>, with no message box.</td>
+<td><strong>No</strong>, the same as <code>ShowWarning</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>In short:</strong></p>
 <ul>
-<li>ShowError</li>
-<li>ShowErrorInStatusBar</li>
-<li>ShowWarning</li>
-<li>ShowWarningInStatusBar</li>
+<li>An <strong>error</strong> says &quot;this is wrong, fix it&quot;. It stops the save.</li>
+<li>A <strong>warning</strong> says &quot;just so you know&quot;. It never stops the user.</li>
+<li>Use the <strong>status bar</strong> versions for a quieter message that doesn't interrupt the user with a message box.</li>
 </ul>
+<p>Example:</p>
+<pre><code class="language-csharp">protected override void OnSavingRow()
+{
+    if (Orders.ShipName == &quot;&quot;)
+        Message.ShowError(&quot;Ship name is required&quot;);        // can't save
+    if (Orders.Freight &lt; 10)
+        Message.ShowWarningInStatusBar(&quot;Low freight&quot;);     // saves anyway
+}
+</code></pre>
 <hr />
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ogUjXIBsygI?list=PL1DEQjXG2xnL1VKb5GvdDwxJeym7Uj6S3" frameborder="0" allowfullscreen></iframe>
 <ul>
